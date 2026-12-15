@@ -1,1 +1,496 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KETFRAN INTELLIGENCE | Customer Operations</title>
+<style>
+:root {
+  --bg:#080e1c;
+  --panel:#101a2c;
+  --panel2:#152239;
+  --blue:#3985ff;
+  --blue2:#2466d8;
+  --text:#edf3ff;
+  --muted:#8d9bb3;
+  --border:#24334c;
+  --green:#35c995;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0c1525;border-right:1px solid var(--border);padding:24px 15px;display:flex;flex-direction:column}
+.brand{padding:5px 12px 28px}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:2px;color:#fff}
+.brand-name span{color:var(--blue)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:7px}
+.store-label{margin:0 10px 18px;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.store-label small{color:var(--muted);font-size:10px}
+.store-label strong{display:block;margin-top:5px;font-size:13px}
+.nav-label{font-size:10px;color:#65758e;padding:12px 12px 8px;letter-spacing:1.5px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aab8cd;padding:12px;border-radius:9px;text-align:left;margin:2px 0;font-size:13px}
+.nav button:hover,.nav button.active{background:#192b48;color:#fff}
+.nav button.active{border-left:3px solid var(--blue)}
+.nav-icon{width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding:18px 10px 0;color:var(--muted);font-size:11px;line-height:1.7}
+.main{flex:1;min-width:0}
+.topbar{height:74px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#0b1423}
+.top-title{font-weight:650;font-size:15px}
+.top-right{display:flex;align-items:center;gap:13px}
+.status{font-size:11px;color:var(--green);background:#103126;padding:7px 11px;border-radius:20px}
+.avatar{width:34px;height:34px;background:#203c66;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:bold}
+.content{padding:30px;max-width:1400px;margin:auto}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px}
+h1{font-size:25px;margin:0 0 7px}
+.subtitle{font-size:13px;color:var(--muted);margin:0}
+.btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:8px;font-size:12px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:27px;font-weight:750;margin:13px 0 5px}
+.stat-note{font-size:11px;color:var(--green)}
+.grid-main{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.card-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.card-heading h3{font-size:14px;margin:0}
+.card-heading span{font-size:11px;color:var(--muted)}
+.activity{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.activity:last-child{border:0}
+.activity-icon{width:34px;height:34px;border-radius:9px;background:#1a3153;display:grid;place-items:center}
+.activity-text{flex:1;font-size:12px}
+.activity-text small{display:block;color:var(--muted);margin-top:5px}
+.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#183a32;color:var(--green)}
+.tag.blue{background:#1a3153;color:#80b4ff}
+.tag.orange{background:#3b2b17;color:#ffca76}
+.progress{height:7px;background:#25344b;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress span{display:block;height:100%;background:var(--blue);border-radius:20px}
+.feature-row{display:flex;justify-content:space-between;font-size:12px;margin:14px 0}
+.feature-row span:last-child{color:var(--muted)}
+.section{display:none}
+.section.active{display:block}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:500;padding:13px;border-bottom:1px solid var(--border)}
+td{padding:15px 13px;border-bottom:1px solid var(--border)}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.upload-area{border:1px dashed #405a7e;border-radius:12px;padding:35px;text-align:center;background:#101b2d}
+.upload-area strong{display:block;margin:12px 0 7px}
+.upload-area p{font-size:12px;color:var(--muted)}
+.knowledge-list{margin-top:18px}
+.file-row{display:flex;justify-content:space-between;align-items:center;padding:13px;border-bottom:1px solid var(--border);font-size:12px}
+.setting-row{padding:17px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:20px}
+.setting-row strong{font-size:13px}
+.setting-row p{font-size:11px;color:var(--muted);margin:6px 0 0}
+.switch{accent-color:var(--blue);width:17px;height:17px}
+.chat-layout{display:grid;grid-template-columns:300px 1fr;min-height:530px;overflow:hidden}
+.chat-list{border-right:1px solid var(--border)}
+.chat-person{padding:16px;border-bottom:1px solid var(--border);cursor:pointer}
+.chat-person:hover,.chat-person.selected{background:#192b48}
+.chat-person strong{font-size:12px}
+.chat-person small{display:block;color:var(--muted);margin-top:6px;font-size:11px}
+.chat-window{display:flex;flex-direction:column;min-height:530px}
+.chat-header{padding:15px;border-bottom:1px solid var(--border);font-size:13px}
+.chat-messages{padding:18px;flex:1;overflow:auto;max-height:420px}
+.bubble{padding:11px 13px;border-radius:12px;max-width:80%;font-size:12px;line-height:1.6;margin:10px 0;white-space:pre-wrap}
+.bubble.customer{background:#1a2b44}
+.bubble.ai{background:#1b3b68;margin-left:auto}
+.chat-compose{display:flex;gap:9px;padding:14px;border-top:1px solid var(--border)}
+.chat-compose input{flex:1;min-width:0;background:#0b1423;border:1px solid var(--border);color:white;border-radius:8px;padding:11px;font-size:12px}
+.demo-banner{padding:11px 14px;background:#182b48;color:#a9caff;border:1px solid #29466e;border-radius:9px;font-size:11px;margin-bottom:17px}
+.customer-page{max-width:850px;margin:35px auto;padding:20px}
+.customer-store{background:#fff;color:#17243a;border-radius:15px;overflow:hidden}
+.store-header{padding:22px 27px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7eaf0}
+.store-header strong{font-size:19px}
+.store-header span{font-size:12px;color:#64748b}
+.store-body{padding:35px 27px}
+.store-body h2{font-size:26px;margin:0 0 9px}
+.store-body p{color:#64748b;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}
+.product{border:1px solid #e5e9f0;border-radius:10px;padding:15px}
+.product-art{height:90px;background:#edf3fc;border-radius:8px;display:grid;place-items:center;font-size:35px}
+.product strong{display:block;font-size:12px;margin-top:12px}
+.product small{display:block;color:#64748b;margin-top:5px}
+.store-chat{position:fixed;right:25px;bottom:22px;width:320px;background:#fff;color:#15243b;border-radius:14px;box-shadow:0 10px 45px #0008;overflow:hidden;z-index:5}
+.store-chat-head{background:#173f75;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.store-chat-head strong{font-size:13px}
+.store-chat-head small{display:block;font-size:10px;opacity:.8;margin-top:4px}
+.store-chat-body{height:260px;overflow:auto;padding:13px;background:#f7f9fc}
+.store-bubble{font-size:11px;line-height:1.5;padding:10px;border-radius:10px;margin:8px 0;max-width:88%;background:#e9eef6;color:#1c2a40;white-space:pre-wrap}
+.store-bubble.user{background:#dceaff;margin-left:auto}
+.store-chat-input{display:flex;padding:10px;gap:7px;border-top:1px solid #e5eaf1}
+.store-chat-input input{flex:1;min-width:0;border:1px solid #d9e0eb;border-radius:7px;padding:10px;font-size:11px;color:#17243a}
+.store-chat-input button{border:0;background:var(--blue);color:white;border-radius:7px;padding:0 13px}
+.close-chat{border:0;background:transparent;color:white;font-size:18px}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .sidebar{width:68px;padding:15px 8px}
+ .brand{padding:5px 0 25px;text-align:center}
+ .brand-name{font-size:0}.brand-name:first-letter{font-size:21px}
+ .brand small,.store-label,.nav-label,.nav button .nav-text,.sidebar-bottom{display:none}
+ .nav button{justify-content:center;padding:13px 5px}
+ .nav-icon{font-size:17px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-main{grid-template-columns:1fr}
+ .content{padding:20px 14px}
+ .topbar{padding:0 15px}
+ .chat-layout{grid-template-columns:1fr}
+ .chat-list{display:none}
+}
+@media(max-width:520px){
+ .stats{gap:8px}
+ .stat-value{font-size:22px}
+ .products{grid-template-columns:1fr}
+ .store-chat{width:calc(100% - 24px);right:12px;bottom:12px}
+ .page-heading{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app" id="dashboard">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-name">KETFRAN<span>.</span></div>
+      <small>INTELLIGENCE</small>
+    </div>
+    <div class="store-label">
+      <small>DEMO BUSINESS</small>
+      <strong>KETFRAN SHOP</strong>
+    </div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" data-page="overview"><span class="nav-icon">▦</span><span class="nav-text">Overview</span></button>
+      <button data-page="conversations"><span class="nav-icon">▤</span><span class="nav-text">Conversations</span></button>
+      <button data-page="knowledge"><span class="nav-icon">▧</span><span class="nav-text">Knowledge Base</span></button>
+      <button data-page="orders"><span class="nav-icon">▣</span><span class="nav-text">Orders</span></button>
+      <button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></button>
+    </nav>
+    <div class="nav-label">DEMO</div>
+    <nav class="nav">
+      <button id="openStore"><span class="nav-icon">↗</span><span class="nav-text">Customer Store</span></button>
+    </nav>
+    <div class="sidebar-bottom">KETFRAN INTELLIGENCE<br>Customer Operations Platform<br><br>Prototype 0.1.0</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-title" id="topTitle">Business Overview</div>
+      <div class="top-right">
+        <span class="status">● Demo environment</span>
+        <div class="avatar">KS</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="section active" id="overview">
+        <div class="page-heading">
+          <div><h1>Good day, Store Owner</h1><p class="subtitle">Here's what's happening with your customer operations.</p></div>
+          <button class="btn primary" id="previewStore">↗ Preview customer store</button>
+        </div>
+        <div class="demo-banner">This is a demonstration workspace. Numbers and customer records are sample data, not live business activity.</div>
+        <div class="stats">
+          <div class="card"><div class="stat-label">Total conversations</div><div class="stat-value" id="statConversations">24</div><div class="stat-note">Demo activity</div></div>
+          <div class="card"><div class="stat-label">AI resolutions</div><div class="stat-value">18</div><div class="stat-note">75% sample resolution rate</div></div>
+          <div class="card"><div class="stat-label">Human escalations</div><div class="stat-value">6</div><div class="stat-note">Sample records</div></div>
+          <div class="card"><div class="stat-label">Knowledge documents</div><div class="stat-value" id="statFiles">3</div><div class="stat-note">Stored in this browser</div></div>
+        </div>
+        <div class="grid-main">
+          <div class="card">
+            <div class="card-heading"><h3>Recent conversations</h3><span>DEMO DATA</span></div>
+            <div class="activity"><div class="activity-icon">📦</div><div class="activity-text">Order delivery enquiry<small>Customer: Ama Mensah · 8 minutes ago</small></div><span class="tag">Resolved</span></div>
+            <div class="activity"><div class="activity-icon">↩</div><div class="activity-text">Return policy question<small>Customer: John Doe · 25 minutes ago</small></div><span class="tag blue">AI answered</span></div>
+            <div class="activity"><div class="activity-icon">💬</div><div class="activity-text">Product availability<small>Customer: Sarah K. · 1 hour ago</small></div><span class="tag orange">Escalated</span></div>
+            <div class="activity"><div class="activity-icon">💳</div><div class="activity-text">Payment confirmation<small>Customer: Michael A. · 2 hours ago</small></div><span class="tag">Resolved</span></div>
+          </div>
+          <div class="card">
+            <div class="card-heading"><h3>AI assistant status</h3><span class="tag">DEMO ACTIVE</span></div>
+            <p class="subtitle">KETFRAN SHOP Assistant</p>
+            <div class="feature-row"><span>Knowledge coverage</span><span>Demo setup</span></div>
+            <div class="progress"><span style="width:65%"></span></div>
+            <div class="feature-row"><span>Website chat</span><span class="tag">Preview ready</span></div>
+            <div class="feature-row"><span>WhatsApp</span><span class="tag orange">Not connected</span></div>
+            <div class="feature-row"><span>Order integration</span><span class="tag orange">Demo data</span></div>
+            <button class="btn" style="width:100%;margin-top:15px" data-goto="knowledge">Manage knowledge base</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="conversations">
+        <div class="page-heading"><div><h1>Conversations</h1><p class="subtitle">Review customer conversations and AI responses.</p></div></div>
+        <div class="demo-banner">Sample conversations are shown here. Try the customer store preview to start a new demo conversation.</div>
+        <div class="card chat-layout">
+          <div class="chat-list">
+            <div class="chat-person selected"><strong>Ama Mensah</strong><small>Where is my order? · Resolved</small></div>
+            <div class="chat-person"><strong>John Doe</strong><small>What is your return policy? · AI answered</small></div>
+            <div class="chat-person"><strong>Sarah K.</strong><small>Product availability · Escalated</small></div>
+          </div>
+          <div class="chat-window">
+            <div class="chat-header"><strong>Sample conversation — Ama Mensah</strong></div>
+            <div class="chat-messages">
+              <div class="bubble customer">Hello, where is my order?</div>
+              <div class="bubble ai">Hello Ama! I'd be happy to help. Please provide your order number so I can check its status.</div>
+              <div class="bubble customer">Order KS-1002</div>
+              <div class="bubble ai">Your sample order KS-1002 is marked as shipped. Estimated delivery is within 2–3 business days.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="knowledge">
+        <div class="page-heading"><div><h1>Knowledge Base</h1><p class="subtitle">Give your assistant approved information about your business.</p></div></div>
+        <div class="demo-banner">Uploaded text files are saved locally in this browser for this prototype. They are not yet sent to an AI model or cloud storage.</div>
+        <div class="card">
+          <div class="upload-area">
+            <div style="font-size:30px">☁</div>
+            <strong>Upload business documents</strong>
+            <p>Add FAQs, product information, delivery policies and other business knowledge.</p>
+            <input type="file" id="fileInput" accept=".txt,.md,.csv,.json" multiple hidden>
+            <button class="btn primary" id="uploadButton">Choose files</button>
+            <p>Prototype supports TXT, MD, CSV and JSON files.</p>
+          </div>
+          <div class="knowledge-list">
+            <div class="card-heading"><h3>Business documents</h3><span id="fileCount">3 documents</span></div>
+            <div id="fileList">
+              <div class="file-row"><span>📄 Store FAQs.txt</span><span class="tag">Sample</span></div>
+              <div class="file-row"><span>📄 Delivery Policy.txt</span><span class="tag">Sample</span></div>
+              <div class="file-row"><span>📄 Returns Policy.txt</span><span class="tag">Sample</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="orders">
+        <div class="page-heading"><div><h1>Orders</h1><p class="subtitle">Example orders for testing customer support workflows.</p></div></div>
+        <div class="demo-banner">These are fictional sample orders. No real payments, deliveries or cancellations can be performed yet.</div>
+        <div class="card table-wrap">
+          <table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEM</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+          <tbody>
+            <tr><td>KS-1001</td><td>John Doe</td><td>Classic T-shirt</td><td>GH₵ 120</td><td><span class="tag">Delivered</span></td></tr>
+            <tr><td>KS-1002</td><td>Ama Mensah</td><td>Running Shoes</td><td>GH₵ 350</td><td><span class="tag blue">Shipped</span></td></tr>
+            <tr><td>KS-1003</td><td>Sarah K.</td><td>Leather Bag</td><td>GH₵ 280</td><td><span class="tag orange">Processing</span></td></tr>
+            <tr><td>KS-1004</td><td>Michael A.</td><td>Smart Watch</td><td>GH₵ 450</td><td><span class="tag">Delivered</span></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <section class="section" id="settings">
+        <div class="page-heading"><div><h1>Settings</h1><p class="subtitle">Configure the KETFRAN SHOP demonstration assistant.</p></div></div>
+        <div class="card">
+          <div class="setting-row"><div><strong>AI assistant name</strong><p>KETFRAN SHOP Assistant</p></div><span class="tag">Demo</span></div>
+          <div class="setting-row"><div><strong>Website chat</strong><p>Customer chat preview is available.</p></div><span class="tag">Available</span></div>
+          <div class="setting-row"><div><strong>WhatsApp integration</strong><p>Official WhatsApp connection has not been configured.</p></div><span class="tag orange">Not connected</span></div>
+          <div class="setting-row"><div><strong>Automatic customer actions</strong><p>Real order changes and refunds are disabled in this prototype.</p></div><span class="tag orange">Disabled</span></div>
+          <div class="setting-row"><div><strong>Demo data</strong><p>Clear the locally stored demo documents and chat messages.</p></div><button class="btn" id="clearData">Reset demo data</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="customerView" class="hidden">
+  <div class="customer-page">
+    <div style="display:flex;justify-content:space-between;align-items:center;color:white;margin-bottom:18px">
+      <strong>KETFRAN INTELLIGENCE <span style="color:#3985ff">/</span> STORE PREVIEW</strong>
+      <button class="btn" id="backDashboard">← Back to dashboard</button>
+    </div>
+    <div class="customer-store">
+      <div class="store-header"><strong>KETFRAN SHOP</strong><span>Demo online store</span></div>
+      <div class="store-body">
+        <h2>Discover our collection.</h2>
+        <p>Welcome to KETFRAN SHOP. Browse our sample products and chat with our AI support assistant if you need help.</p>
+        <div class="products">
+          <div class="product"><div class="product-art">👕</div><strong>Classic T-shirt</strong><small>GH₵ 120</small></div>
+          <div class="product"><div class="product-art">👟</div><strong>Running Shoes</strong><small>GH₵ 350</small></div>
+          <div class="product"><div class="product-art">👜</div><strong>Leather Bag</strong><small>GH₵ 280</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="store-chat" id="storeChat">
+    <div class="store-chat-head"><div><strong>KETFRAN AI Support</strong><small>● Demo assistant online</small></div><button class="close-chat" id="closeChat">×</button></div>
+    <div class="store-chat-body" id="storeMessages">
+      <div class="store-bubble">Hello! 👋 Welcome to KETFRAN SHOP. I'm your AI support assistant. How can I help you today?</div>
+    </div>
+    <div class="store-chat-input">
+      <input id="customerInput" placeholder="Ask us anything..." autocomplete="off">
+      <button id="sendCustomer">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const storageKey = "ketfran_demo_v1";
+
+const defaultData = {
+  files: [
+    {name:"Store FAQs.txt",content:"KETFRAN SHOP sells clothing, shoes, bags and accessories. Customers can contact support for help with products and orders."},
+    {name:"Delivery Policy.txt",content:"Delivery normally takes 2 to 5 business days. Customers should provide their order number when asking about delivery."},
+    {name:"Returns Policy.txt",content:"Eligible unused items can be returned within 7 days of delivery. Customers should contact support to request a return. Refunds require store review."}
+  ],
+  messages: []
+};
+
+let data;
+try {
+  data = JSON.parse(localStorage.getItem(storageKey)) || structuredClone(defaultData);
+} catch(e) {
+  data = JSON.parse(JSON.stringify(defaultData));
+}
+
+function save(){
+  localStorage.setItem(storageKey,JSON.stringify(data));
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+const pageTitles = {
+  overview:"Business Overview",
+  conversations:"Customer Conversations",
+  knowledge:"Business Knowledge Base",
+  orders:"Order Management",
+  settings:"Business Settings"
+};
+
+function showPage(page){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  $(page).classList.add("active");
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  $("topTitle").textContent=pageTitles[page];
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+document.querySelectorAll("[data-goto]").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.goto));
+});
+
+function openStore(){
+  $("dashboard").classList.add("hidden");
+  $("customerView").classList.remove("hidden");
+}
+function backDashboard(){
+  $("customerView").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  showPage("conversations");
+}
+$("openStore").addEventListener("click",openStore);
+$("previewStore").addEventListener("click",openStore);
+$("backDashboard").addEventListener("click",backDashboard);
+$("closeChat").addEventListener("click",()=>{$("storeChat").classList.add("hidden")});
+
+function renderFiles(){
+  $("fileList").innerHTML=data.files.map((f,i)=>`
+    <div class="file-row">
+      <span>📄 ${escapeHTML(f.name)}</span>
+      <button class="btn" data-remove="${i}">Remove</button>
+    </div>`).join("");
+  $("fileCount").textContent=data.files.length+" documents";
+  $("statFiles").textContent=data.files.length;
+  document.querySelectorAll("[data-remove]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      data.files.splice(Number(b.dataset.remove),1);
+      save();renderFiles();
+    });
+  });
+}
+
+$("uploadButton").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",async e=>{
+  const files=Array.from(e.target.files);
+  for(const file of files){
+    const content=await file.text();
+    data.files.push({name:file.name,content:content.slice(0,100000)});
+  }
+  save();renderFiles();
+  e.target.value="";
+});
+
+function getDemoAnswer(question){
+  const q=question.toLowerCase();
+  const orderMatch=q.match(/ks-\d+/i);
+
+  if(orderMatch){
+    const order=orderMatch[0].toUpperCase();
+    const orders={
+      "KS-1001":"Your sample order KS-1001 has been delivered.",
+      "KS-1002":"Your sample order KS-1002 has been shipped. Estimated delivery is within 2–3 business days.",
+      "KS-1003":"Your sample order KS-1003 is being processed.",
+      "KS-1004":"Your sample order KS-1004 has been delivered."
+    };
+    return orders[order] || "I couldn't find that sample order. Please check the order number.";
+  }
+
+  if(q.includes("hello")||q.includes("hi")||q.includes("hey"))
+    return "Hello! 👋 Welcome to KETFRAN SHOP. I can help with products, orders, delivery, returns and refunds. What would you like to know?";
+
+  if(q.includes("deliver")||q.includes("shipping")||q.includes("delivery"))
+    return "Our sample delivery policy allows approximately 2–5 business days. Please provide your order number if you would like to check a specific order.";
+
+  if(q.includes("return"))
+    return "Our sample policy allows eligible unused items to be returned within 7 days of delivery. Please contact our support team to request a return.";
+
+  if(q.includes("refund")||q.includes("money back"))
+    return "Refund requests require a review by the store. I can help explain the process, but I cannot issue a real refund in this demonstration.";
+
+  if(q.includes("cancel"))
+    return "I can explain the cancellation process, but I cannot cancel a real order in this demonstration. Please provide your order number and our store team can review the request.";
+
+  if(q.includes("price")||q.includes("cost")||q.includes("product"))
+    return "Here are some products in our sample store: Classic T-shirt (GH₵120), Running Shoes (GH₵350) and Leather Bag (GH₵280).";
+
+  if(q.includes("human")||q.includes("agent")||q.includes("person")||q.includes("complaint"))
+    return "I understand you'd like help from a human. I've marked this as a request for human assistance in our demonstration. A real version will route this to the business team.";
+
+  return "Thanks for your question! I can help with sample products, order tracking, delivery, returns and refunds. Could you give me a little more detail?";
+}
+
+function addBubble(text,type){
+  const div=document.createElement("div");
+  div.className="store-bubble "+type;
+  div.textContent=text;
+  $("storeMessages").appendChild(div);
+  $("storeMessages").scrollTop=$("storeMessages").scrollHeight;
+}
+
+function sendCustomerMessage(){
+  const input=$("customerInput");
+  const message=input.value.trim();
+  if(!message)return;
+  addBubble(message,"user");
+  data.messages.push({role:"customer",text:message,time:new Date().toISOString()});
+  input.value="";
+  const answer=getDemoAnswer(message);
+  setTimeout(()=>{
+    addBubble(answer,"");
+    data.messages.push({role:"assistant",text:answer,time:new Date().toISOString()});
+    save();
+    $("statConversations").textContent=24+Math.ceil(data.messages.length/2);
+  },350);
+  save();
+}
+
+$("sendCustomer").addEventListener("click",sendCustomerMessage);
+$("customerInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")sendCustomerMessage();
+});
+
+$("clearData").addEventListener("click",()=>{
+  if(!confirm("Reset locally stored demo documents and chat messages?"))return;
+  data=JSON.parse(JSON.stringify(defaultData));
+  save();renderFiles();
+  $("storeMessages").innerHTML='<div class="store-bubble">Hello! 👋 Welcome to KETFRAN SHOP. I am your AI support assistant. How can I help?</div>';
+  $("statConversations").textContent="24";
+});
+
+renderFiles();
+</script>
+</body>
+</html>
