@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +8,15 @@
 <title>KETFRAN INTELLIGENCE | Customer Operations</title>
 <style>
 :root {
-  --bg:#080e1c;--panel:#101a2c;--panel2:#152239;--blue:#3985ff;
-  --blue2:#2466d8;--text:#edf3ff;--muted:#8d9bb3;
-  --border:#24334c;--green:#35c995;
+  --bg:#080e1c;
+  --panel:#101a2c;
+  --panel2:#152239;
+  --blue:#3985ff;
+  --blue2:#2466d8;
+  --text:#edf3ff;
+  --muted:#8d9bb3;
+  --border:#24334c;
+  --green:#35c995;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
@@ -43,7 +50,6 @@ h1{font-size:25px;margin:0 0 7px}
 .btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:8px;font-size:12px}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
 .btn:hover{filter:brightness(1.12)}
-.btn:disabled{opacity:.6;cursor:wait}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
 .stat-label{font-size:12px;color:var(--muted)}
@@ -76,8 +82,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 .upload-area strong{display:block;margin:12px 0 7px}
 .upload-area p{font-size:12px;color:var(--muted)}
 .knowledge-list{margin-top:18px}
-.file-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border-bottom:1px solid var(--border);font-size:12px}
-.file-row>span{overflow-wrap:anywhere}
+.file-row{display:flex;justify-content:space-between;align-items:center;padding:13px;border-bottom:1px solid var(--border);font-size:12px}
 .setting-row{padding:17px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:20px}
 .setting-row strong{font-size:13px}
 .setting-row p{font-size:11px;color:var(--muted);margin:6px 0 0}
@@ -96,7 +101,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 .bubble.ai{background:#1b3b68;margin-left:auto}
 .chat-compose{display:flex;gap:9px;padding:14px;border-top:1px solid var(--border)}
 .chat-compose input{flex:1;min-width:0;background:#0b1423;border:1px solid var(--border);color:white;border-radius:8px;padding:11px;font-size:12px}
-.demo-banner{padding:11px 14px;background:#182b48;color:#a9caff;border:1px solid #29466e;border-radius:9px;font-size:11px;margin-bottom:17px;line-height:1.6}
+.demo-banner{padding:11px 14px;background:#182b48;color:#a9caff;border:1px solid #29466e;border-radius:9px;font-size:11px;margin-bottom:17px}
 .customer-page{max-width:850px;margin:35px auto;padding:20px}
 .customer-store{background:#fff;color:#17243a;border-radius:15px;overflow:hidden}
 .store-header{padding:22px 27px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7eaf0}
@@ -122,6 +127,11 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 .store-chat-input button{border:0;background:var(--blue);color:white;border-radius:7px;padding:0 13px}
 .close-chat{border:0;background:transparent;color:white;font-size:18px}
 .hidden{display:none!important}
+.file-row .file-actions{display:flex;align-items:center;gap:10px}
+.file-row .file-meta{color:var(--muted);font-size:10px;margin-top:4px}
+.btn:disabled,.store-chat-input button:disabled{opacity:.55;cursor:not-allowed}
+#reopenChat{position:fixed;right:25px;bottom:22px;z-index:6;border:0;border-radius:10px;background:#173f75;color:#fff;padding:13px 17px;box-shadow:0 8px 25px #0005}
+@media(max-width:520px){#reopenChat{right:12px;bottom:12px}}
 @media(max-width:850px){
  .sidebar{width:68px;padding:15px 8px}
  .brand{padding:5px 0 25px;text-align:center}
@@ -143,6 +153,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
  .store-chat{width:calc(100% - 24px);right:12px;bottom:12px}
  .page-heading{flex-direction:column}
 }
+
 .auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#14294a 0,transparent 32%),var(--bg)}
 .auth-card{width:min(100%,440px);background:#101a2c;border:1px solid #293b58;border-radius:16px;padding:30px;box-shadow:0 24px 70px #0005}
 .auth-brand{font-size:21px;font-weight:800;letter-spacing:2px;color:#fff}
@@ -164,6 +175,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 .account-name{font-size:11px;color:#b8c5d9;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logout-btn{border:1px solid var(--border);background:transparent;color:#c5d0e0;border-radius:7px;padding:8px 11px;font-size:11px}
 @media(max-width:520px){.auth-card{padding:23px}.account-name{display:none}.top-right{gap:7px}.status{display:none}}
+
 </style>
 </head>
 <body>
@@ -207,8 +219,8 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       <small>INTELLIGENCE</small>
     </div>
     <div class="store-label">
-      <small>BUSINESS WORKSPACE</small>
-      <strong id="storeName">Your Business</strong>
+      <small>DEMO BUSINESS</small>
+      <strong id="storeName">KETFRAN SHOP</strong>
     </div>
     <div class="nav-label">WORKSPACE</div>
     <nav class="nav">
@@ -222,7 +234,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     <nav class="nav">
       <button id="openStore"><span class="nav-icon">↗</span><span class="nav-text">Customer Store</span></button>
     </nav>
-    <div class="sidebar-bottom">KETFRAN INTELLIGENCE<br>Customer Operations Platform<br><br>Prototype 0.2.0</div>
+    <div class="sidebar-bottom">KETFRAN INTELLIGENCE<br>Customer Operations Platform<br><br>Prototype 0.1.0</div>
   </aside>
 
   <main class="main">
@@ -237,15 +249,15 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     <div class="content">
       <section class="section active" id="overview">
         <div class="page-heading">
-          <div><h1>Good day, <span id="welcomeName">Business Owner</span></h1><p class="subtitle">Here's what's happening with your customer operations.</p></div>
+          <div><h1>Good day, Store Owner</h1><p class="subtitle">Here's what's happening with your customer operations.</p></div>
           <button class="btn primary" id="previewStore">↗ Preview customer store</button>
         </div>
-        <div class="demo-banner">This is a demonstration workspace. Dashboard numbers and customer records are sample data, not live business activity.</div>
+        <div class="demo-banner">Workspace preview. The figures and sample customer records below are illustrative and are not live analytics.</div>
         <div class="stats">
           <div class="card"><div class="stat-label">Total conversations</div><div class="stat-value" id="statConversations">24</div><div class="stat-note">Demo activity</div></div>
           <div class="card"><div class="stat-label">AI resolutions</div><div class="stat-value">18</div><div class="stat-note">75% sample resolution rate</div></div>
           <div class="card"><div class="stat-label">Human escalations</div><div class="stat-value">6</div><div class="stat-note">Sample records</div></div>
-          <div class="card"><div class="stat-label">Knowledge documents</div><div class="stat-value" id="statFiles">0</div><div class="stat-note">Stored in cloud database</div></div>
+          <div class="card"><div class="stat-label">Knowledge documents</div><div class="stat-value" id="statFiles">3</div><div class="stat-note">Stored in your cloud workspace</div></div>
         </div>
         <div class="grid-main">
           <div class="card">
@@ -257,9 +269,9 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
           </div>
           <div class="card">
             <div class="card-heading"><h3>AI assistant status</h3><span class="tag">DEMO ACTIVE</span></div>
-            <p class="subtitle">Business Assistant</p>
-            <div class="feature-row"><span>Knowledge documents</span><span id="knowledgeCoverage">Loading...</span></div>
-            <div class="progress"><span id="knowledgeProgress" style="width:0%"></span></div>
+            <p class="subtitle">KETFRAN SHOP Assistant</p>
+            <div class="feature-row"><span>Knowledge coverage</span><span>Demo setup</span></div>
+            <div class="progress"><span style="width:65%"></span></div>
             <div class="feature-row"><span>Website chat</span><span class="tag">Preview ready</span></div>
             <div class="feature-row"><span>WhatsApp</span><span class="tag orange">Not connected</span></div>
             <div class="feature-row"><span>Order integration</span><span class="tag orange">Demo data</span></div>
@@ -291,7 +303,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 
       <section class="section" id="knowledge">
         <div class="page-heading"><div><h1>Knowledge Base</h1><p class="subtitle">Give your assistant approved information about your business.</p></div></div>
-        <div class="demo-banner" id="knowledgeNotice">Your business documents are stored in your cloud workspace. They are not yet connected to the AI response engine.</div>
+        <div class="demo-banner">Upload approved business information here. Documents are stored in your secure cloud workspace and used by the AI support assistant.</div>
         <div class="card">
           <div class="upload-area">
             <div style="font-size:30px">☁</div>
@@ -299,11 +311,15 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
             <p>Add FAQs, product information, delivery policies and other business knowledge.</p>
             <input type="file" id="fileInput" accept=".txt,.md,.csv,.json" multiple hidden>
             <button class="btn primary" id="uploadButton">Choose files</button>
-            <p>Supported formats: TXT, MD, CSV and JSON. Maximum 100,000 characters per document.</p>
+            <p>Prototype supports TXT, MD, CSV and JSON files.</p>
           </div>
           <div class="knowledge-list">
-            <div class="card-heading"><h3>Business documents</h3><span id="fileCount">Loading documents...</span></div>
-            <div id="fileList"><div class="empty">Loading your cloud documents...</div></div>
+            <div class="card-heading"><h3>Business documents</h3><span id="fileCount">3 documents</span></div>
+            <div id="fileList">
+              <div class="file-row"><span>📄 Store FAQs.txt</span><span class="tag">Sample</span></div>
+              <div class="file-row"><span>📄 Delivery Policy.txt</span><span class="tag">Sample</span></div>
+              <div class="file-row"><span>📄 Returns Policy.txt</span><span class="tag">Sample</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -323,13 +339,13 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       </section>
 
       <section class="section" id="settings">
-        <div class="page-heading"><div><h1>Settings</h1><p class="subtitle">Configure your business workspace.</p></div></div>
+        <div class="page-heading"><div><h1>Settings</h1><p class="subtitle">Configure the KETFRAN SHOP demonstration assistant.</p></div></div>
         <div class="card">
-          <div class="setting-row"><div><strong>Business workspace</strong><p id="settingsBusinessName">Your business</p></div><span class="tag">Active</span></div>
+          <div class="setting-row"><div><strong>AI assistant name</strong><p>KETFRAN SHOP Assistant</p></div><span class="tag">Demo</span></div>
           <div class="setting-row"><div><strong>Website chat</strong><p>Customer chat preview is available.</p></div><span class="tag">Available</span></div>
           <div class="setting-row"><div><strong>WhatsApp integration</strong><p>Official WhatsApp connection has not been configured.</p></div><span class="tag orange">Not connected</span></div>
           <div class="setting-row"><div><strong>Automatic customer actions</strong><p>Real order changes and refunds are disabled in this prototype.</p></div><span class="tag orange">Disabled</span></div>
-          <div class="setting-row"><div><strong>Demo chat data</strong><p>Clear locally stored demo chat messages. Cloud knowledge documents will remain saved.</p></div><button class="btn" id="clearData">Clear demo chats</button></div>
+          <div class="setting-row"><div><strong>Demo data</strong><p>Clear the locally stored demo documents and chat messages.</p></div><button class="btn" id="clearData">Reset demo data</button></div>
         </div>
       </section>
     </div>
@@ -343,10 +359,10 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       <button class="btn" id="backDashboard">← Back to dashboard</button>
     </div>
     <div class="customer-store">
-      <div class="store-header"><strong id="customerStoreName">BUSINESS STORE</strong><span>Demo online store</span></div>
+      <div class="store-header"><strong id="previewBusinessName">Your business</strong><span>Customer support preview</span></div>
       <div class="store-body">
         <h2>Discover our collection.</h2>
-        <p>Welcome to our sample store. Browse our sample products and chat with our support assistant if you need help.</p>
+        <p>Welcome to KETFRAN SHOP. Browse our sample products and chat with our AI support assistant if you need help.</p>
         <div class="products">
           <div class="product"><div class="product-art">👕</div><strong>Classic T-shirt</strong><small>GH₵ 120</small></div>
           <div class="product"><div class="product-art">👟</div><strong>Running Shoes</strong><small>GH₵ 350</small></div>
@@ -356,27 +372,28 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     </div>
   </div>
   <div class="store-chat" id="storeChat">
-    <div class="store-chat-head"><div><strong>KETFRAN AI Support</strong><small>● Demo assistant online</small></div><button class="close-chat" id="closeChat">×</button></div>
+    <div class="store-chat-head"><div><strong id="previewAssistantName">AI Customer Support</strong><small>● Workspace preview</small></div><button class="close-chat" id="closeChat">×</button></div>
     <div class="store-chat-body" id="storeMessages">
-      <div class="store-bubble">Hello! 👋 Welcome. I'm your demo support assistant. How can I help you today?</div>
+      <div class="store-bubble">Hello! Welcome. I am your AI customer support assistant. How can I help you today?</div>
     </div>
     <div class="store-chat-input">
       <input id="customerInput" placeholder="Ask us anything..." autocomplete="off">
       <button id="sendCustomer">➤</button>
     </div>
   </div>
+  <button id="reopenChat" class="hidden" type="button">Open support chat</button>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
 const storageKey = "ketfran_demo_v1";
+
 const API_BASE = "https://ketfran-intelligence-api.crushroad145.workers.dev";
 const tokenKey = "ketfran_session_token";
-
 let signedInUser = null;
-let activeBusinessId = null;
-let cloudFiles = [];
-let knowledgeLoading = false;
+let activeBusinessId = "";
+let cloudDocuments = [];
+let customerMessageSending = false;
 
 function showAuthPanel(panel){
   $("loginPanel").classList.toggle("hidden",panel!=="login");
@@ -389,209 +406,150 @@ function showAuthError(id,message){
   box.textContent=message;
   box.style.display="block";
 }
-
 async function apiRequest(path,options={}){
   const headers={"Content-Type":"application/json",...(options.headers||{})};
   const token=localStorage.getItem(tokenKey);
   if(token) headers.Authorization="Bearer "+token;
-
   let response;
   try{
-    response=await fetch(API_BASE+path,{...options,headers});
+    response=await fetch(API_BASE+path,{...options,headers,cache:"no-store"});
   }catch(error){
-    throw new Error("Could not reach Ketfran's server. Check your internet connection and try again.");
+    const failure=new Error("Could not reach Ketfran's server. Check your internet connection and try again.");
+    failure.status=0;
+    throw failure;
   }
-
   let result={};
   try{result=await response.json();}catch(error){}
-
   if(!response.ok){
-    throw new Error(result.error||result.message||"The request could not be completed. Please try again.");
+    const failure=new Error(result.error||result.message||"The request could not be completed. Please try again.");
+    failure.status=response.status;
+    failure.payload=result;
+    throw failure;
   }
   return result;
 }
-
 function getSessionToken(result){
   return result.token||result.sessionToken||result.session_token||result.session?.token||result.data?.token||null;
 }
-
-function getBusinessObject(item){
-  if(!item)return null;
-  return item.business||item;
-}
-
-function getBusinessId(item){
-  if(!item)return null;
-  const business=getBusinessObject(item);
-  return business.id||business.business_id||business.businessId||
-    item.business_id||item.businessId||null;
-}
-
-function getBusinessName(item){
-  if(!item)return "Your Business";
-  const business=getBusinessObject(item);
-  return business.name||business.business_name||item.business_name||"Your Business";
-}
-
-function getBusinessList(result,user){
-  let list=result.businesses||result.memberships||
-    (user&&(user.businesses||user.memberships))||[];
-  if(!Array.isArray(list))list=[];
-  return list;
-}
-
 function enterWorkspace(user,businesses){
-  signedInUser={...(user||{}),businesses:businesses||[]};
-
+  signedInUser={...(user||{}),businesses:businesses||(user&&user.businesses)||[]};
+  const business=(signedInUser.businesses||[])[0];
+  activeBusinessId=business&&business.id?business.id:"";
   $("authView").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("customerView").classList.add("hidden");
-
   const displayName=signedInUser.name||signedInUser.email||"Workspace user";
   $("accountName").textContent=displayName;
   $("accountName").title=displayName;
-  $("welcomeName").textContent=(signedInUser.name||"Business Owner").split(" ")[0];
-
-  const business=signedInUser.businesses[0]||null;
-  activeBusinessId=getBusinessId(business);
-  const businessName=getBusinessName(business);
-
-  $("storeName").textContent=businessName;
-  $("settingsBusinessName").textContent=businessName;
-  $("customerStoreName").textContent=businessName.toUpperCase();
-
-  cloudFiles=[];
-  renderFiles();
-  updateKnowledgeStats();
-
-  if(activeBusinessId){
-    loadKnowledgeDocuments();
-  }else{
-    $("knowledgeNotice").textContent="Your account is signed in, but a business workspace ID was not returned. Please contact support.";
-    $("fileList").innerHTML='<div class="empty">Could not identify your business workspace.</div>';
-    $("fileCount").textContent="Unavailable";
+  if(business&&business.name){
+    $("storeName").textContent=business.name;
+    $("previewBusinessName").textContent=business.name;
+    $("previewAssistantName").textContent=business.name+" Support";
   }
+  if(!activeBusinessId){
+    showAuthError("loginError","Your account has no business workspace. Please contact support.");
+    return;
+  }
+  loadKnowledgeDocuments();
 }
-
 function showSignedOut(){
   signedInUser=null;
-  activeBusinessId=null;
-  cloudFiles=[];
+  activeBusinessId="";
+  cloudDocuments=[];
   $("dashboard").classList.add("hidden");
   $("customerView").classList.add("hidden");
   $("authView").classList.remove("hidden");
   showAuthPanel("login");
 }
-
 async function restoreSession(){
   const token=localStorage.getItem(tokenKey);
   if(!token){showSignedOut();return;}
-
   try{
     const result=await apiRequest("/api/auth/me",{method:"GET"});
-    const user=result.user||result;
-    const businesses=getBusinessList(result,user);
-    enterWorkspace(user,businesses);
+    enterWorkspace(result.user||result,result.businesses||result.memberships||[]);
   }catch(error){
-    localStorage.removeItem(tokenKey);
-    showSignedOut();
+    if(error.status===401){
+      localStorage.removeItem(tokenKey);
+      showSignedOut();
+    }else{
+      // Preserve the token during temporary network/server failures.
+      $("authView").classList.remove("hidden");
+      $("dashboard").classList.add("hidden");
+      showAuthPanel("login");
+      showAuthError("loginError",error.message+" Your saved session has been kept; try signing in again when the connection returns.");
+    }
   }
 }
-
 $("showRegister").addEventListener("click",()=>showAuthPanel("register"));
 $("showLogin").addEventListener("click",()=>showAuthPanel("login"));
 
 $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=$("loginSubmit");
-  button.disabled=true;
-  button.textContent="Signing in...";
+  button.disabled=true;button.textContent="Signing in...";
   $("loginError").style.display="none";
-
   try{
-    const result=await apiRequest("/api/auth/login",{
-      method:"POST",
-      body:JSON.stringify({
-        email:$("loginEmail").value.trim(),
-        password:$("loginPassword").value
-      })
-    });
-
+    const result=await apiRequest("/api/auth/login",{method:"POST",body:JSON.stringify({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    })});
     const token=getSessionToken(result);
-    if(!token)throw new Error("The server did not return a session token. Please check the Worker login response.");
-
+    if(!token) throw new Error("The server did not return a session token. Please check the Worker login response.");
     localStorage.setItem(tokenKey,token);
-    const user=result.user||result;
-    enterWorkspace(user,getBusinessList(result,user));
-  }catch(error){
-    showAuthError("loginError",error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="Sign in";
-  }
+    enterWorkspace(result.user||result,result.businesses||result.memberships||[]);
+  }catch(error){showAuthError("loginError",error.message);}
+  finally{button.disabled=false;button.textContent="Sign in";}
 });
 
 $("registerForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=$("registerSubmit");
-  button.disabled=true;
-  button.textContent="Creating account...";
+  button.disabled=true;button.textContent="Creating account...";
   $("registerError").style.display="none";
-
   try{
-    const result=await apiRequest("/api/auth/register",{
-      method:"POST",
-      body:JSON.stringify({
-        name:$("registerName").value.trim(),
-        businessName:$("businessName").value.trim(),
-        email:$("registerEmail").value.trim(),
-        password:$("registerPassword").value
-      })
-    });
-
+    const result=await apiRequest("/api/auth/register",{method:"POST",body:JSON.stringify({
+      name:$("registerName").value.trim(),
+      businessName:$("businessName").value.trim(),
+      email:$("registerEmail").value.trim(),
+      password:$("registerPassword").value
+    })});
     const token=getSessionToken(result);
-    if(!token)throw new Error("Your account request was received, but the server did not return a session token. Please sign in.");
-
+    if(!token) throw new Error("Your account request was received, but the server did not return a session token. Please sign in.");
     localStorage.setItem(tokenKey,token);
-    const user=result.user||result;
-    enterWorkspace(user,getBusinessList(result,user));
-  }catch(error){
-    showAuthError("registerError",error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="Create account";
-  }
+    enterWorkspace(result.user||result,result.businesses||result.memberships||[]);
+  }catch(error){showAuthError("registerError",error.message);}
+  finally{button.disabled=false;button.textContent="Create account";}
 });
 
 $("logoutButton").addEventListener("click",async()=>{
   const token=localStorage.getItem(tokenKey);
   try{
-    if(token)await apiRequest("/api/auth/logout",{method:"POST"});
-  }catch(error){}
+    if(token) await apiRequest("/api/auth/logout",{method:"POST"});
+  }catch(error){
+    // Clear the local session even if the server cannot be reached.
+  }
   localStorage.removeItem(tokenKey);
   showSignedOut();
 });
 
-/* Local storage is now used for demo chat messages only.
-   Business knowledge documents are retrieved from Cloudflare. */
-let data={messages:[]};
 
-try{
-  const saved=JSON.parse(localStorage.getItem(storageKey));
-  if(saved&&Array.isArray(saved.messages))data.messages=saved.messages;
-}catch(error){}
+const defaultData = { messages: [] };
+let data;
+try {
+  data = JSON.parse(localStorage.getItem(storageKey)) || JSON.parse(JSON.stringify(defaultData));
+} catch(e) {
+  data = JSON.parse(JSON.stringify(defaultData));
+}
 
 function save(){
-  localStorage.setItem(storageKey,JSON.stringify({messages:data.messages}));
+  localStorage.setItem(storageKey,JSON.stringify(data));
 }
 
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-const pageTitles={
+const pageTitles = {
   overview:"Business Overview",
   conversations:"Customer Conversations",
   knowledge:"Business Knowledge Base",
@@ -602,14 +560,8 @@ const pageTitles={
 function showPage(page){
   document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
   $(page).classList.add("active");
-  document.querySelectorAll("[data-page]").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page===page);
-  });
-  $("topTitle").textContent=pageTitles[page]||"Ketfran Workspace";
-
-  if(page==="knowledge"&&activeBusinessId&&!knowledgeLoading){
-    loadKnowledgeDocuments();
-  }
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  $("topTitle").textContent=pageTitles[page];
 }
 
 document.querySelectorAll("[data-page]").forEach(b=>{
@@ -631,220 +583,75 @@ function backDashboard(){
 $("openStore").addEventListener("click",openStore);
 $("previewStore").addEventListener("click",openStore);
 $("backDashboard").addEventListener("click",backDashboard);
-$("closeChat").addEventListener("click",()=>{
-  $("storeChat").classList.add("hidden");
-});
-
-/* CLOUD KNOWLEDGE BASE */
-
-function getDocumentsFromResponse(result){
-  if(Array.isArray(result))return result;
-  if(Array.isArray(result.documents))return result.documents;
-  if(Array.isArray(result.files))return result.files;
-  if(result.data&&Array.isArray(result.data.documents))return result.data.documents;
-  return [];
-}
-
-function normaliseDocument(doc){
-  return {
-    id:doc.id||doc.document_id||doc.documentId,
-    name:doc.filename||doc.name||"Untitled document",
-    content:doc.content||"",
-    fileType:doc.file_type||doc.fileType||"txt",
-    createdAt:doc.created_at||doc.createdAt||null
-  };
-}
-
-function updateKnowledgeStats(){
-  const count=cloudFiles.length;
-  $("statFiles").textContent=count;
-  $("fileCount").textContent=count+" document"+(count===1?"":"s");
-  $("knowledgeCoverage").textContent=count+" document"+(count===1?"":"s");
-  $("knowledgeProgress").style.width=Math.min(count*20,100)+"%";
-}
 
 function renderFiles(){
-  updateKnowledgeStats();
-
-  if(!cloudFiles.length){
-    $("fileList").innerHTML='<div class="empty">No business documents have been uploaded yet.</div>';
-    return;
+  const list=$("fileList");
+  if(!list)return;
+  if(!cloudDocuments.length){
+    list.innerHTML='<div class="empty">No business documents yet. Upload a TXT, MD, CSV or JSON file to give your AI assistant approved information.</div>';
+  }else{
+    list.innerHTML=cloudDocuments.map(document=>{
+      const id=escapeHTML(document.id||"");
+      const name=escapeHTML(document.filename||"Untitled document");
+      const count=Number(document.character_count||0);
+      return `<div class="file-row"><div><strong>📄 ${name}</strong><div class="file-meta">${count.toLocaleString()} characters · Cloud storage · ${escapeHTML(document.status||"ready")}</div></div><div class="file-actions"><button class="btn" data-remove="${id}" type="button">Delete</button></div></div>`;
+    }).join("");
   }
-
-  $("fileList").innerHTML=cloudFiles.map((file,index)=>`
-    <div class="file-row">
-      <span>📄 ${escapeHTML(file.name)}</span>
-      <button class="btn" data-remove-cloud="${index}">Remove</button>
-    </div>
-  `).join("");
-
-  document.querySelectorAll("[data-remove-cloud]").forEach(button=>{
+  $("fileCount").textContent=cloudDocuments.length+ (cloudDocuments.length===1?" document":" documents");
+  $("statFiles").textContent=cloudDocuments.length;
+  list.querySelectorAll("[data-remove]").forEach(button=>{
     button.addEventListener("click",async()=>{
-      const index=Number(button.dataset.removeCloud);
-      const file=cloudFiles[index];
-      if(!file||!file.id)return;
-
-      if(!confirm('Remove "'+file.name+'" from your cloud knowledge base?'))return;
-
+      const documentId=button.dataset.remove;
+      if(!confirm("Delete this document from your cloud Knowledge Base?"))return;
       button.disabled=true;
-      button.textContent="Removing...";
-
       try{
-        const path="/api/knowledge?businessId="+encodeURIComponent(activeBusinessId)+
-          "&documentId="+encodeURIComponent(file.id);
-
-        await apiRequest(path,{method:"DELETE"});
-        await loadKnowledgeDocuments();
-      }catch(error){
-        alert("Could not remove this document: "+error.message);
-        button.disabled=false;
-        button.textContent="Remove";
-      }
+        await apiRequest("/api/knowledge?businessId="+encodeURIComponent(activeBusinessId)+"&documentId="+encodeURIComponent(documentId),{method:"DELETE"});
+        cloudDocuments=cloudDocuments.filter(item=>item.id!==documentId);
+        renderFiles();
+      }catch(error){alert(error.message);button.disabled=false;}
     });
   });
 }
 
 async function loadKnowledgeDocuments(){
   if(!activeBusinessId)return;
-  if(knowledgeLoading)return;
-
-  knowledgeLoading=true;
-  $("knowledgeNotice").textContent="Loading your business documents from the cloud...";
-  $("fileList").innerHTML='<div class="empty">Loading your cloud documents...</div>';
-
+  $("fileList").innerHTML='<div class="empty">Loading cloud documents...</div>';
   try{
-    const path="/api/knowledge?businessId="+encodeURIComponent(activeBusinessId);
-    const result=await apiRequest(path,{method:"GET"});
-
-    cloudFiles=getDocumentsFromResponse(result).map(normaliseDocument);
+    const result=await apiRequest("/api/knowledge?businessId="+encodeURIComponent(activeBusinessId),{method:"GET"});
+    cloudDocuments=Array.isArray(result.documents)?result.documents:[];
     renderFiles();
-
-    $("knowledgeNotice").textContent=
-      "Your business documents are stored in your Cloudflare cloud workspace. The AI response engine connection is the next development stage.";
   }catch(error){
     $("fileList").innerHTML='<div class="empty">Could not load cloud documents: '+escapeHTML(error.message)+'</div>';
-    $("fileCount").textContent="Load failed";
-    $("knowledgeNotice").textContent="Cloud knowledge loading failed: "+error.message;
-  }finally{
-    knowledgeLoading=false;
   }
 }
 
-function getFileType(filename){
-  const extension=filename.split(".").pop().toLowerCase();
-  if(["txt","md","csv","json"].includes(extension))return extension;
-  return null;
-}
-
-$("uploadButton").addEventListener("click",()=>{
-  $("fileInput").click();
-});
-
-$("fileInput").addEventListener("change",async event=>{
-  const files=Array.from(event.target.files);
-  if(!files.length)return;
-
-  if(!activeBusinessId){
-    alert("Your business workspace could not be identified. Please sign out and sign in again.");
-    event.target.value="";
-    return;
-  }
-
-  const button=$("uploadButton");
-  button.disabled=true;
-  button.textContent="Uploading...";
-  let uploaded=0;
-  const errors=[];
-
+$("uploadButton").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",async e=>{
+  const files=Array.from(e.target.files||[]);
+  if(!activeBusinessId){alert("Your business workspace is not available. Please sign in again.");e.target.value="";return;}
+  const allowed=["txt","md","csv","json"];
   for(const file of files){
-    const fileType=getFileType(file.name);
-
-    if(!fileType){
-      errors.push(file.name+": unsupported file type.");
-      continue;
-    }
-
+    const extension=(file.name.split(".").pop()||"").toLowerCase();
+    if(!allowed.includes(extension)){alert(file.name+" was skipped. Only TXT, MD, CSV and JSON files are supported.");continue;}
     try{
       const content=await file.text();
-
-      if(content.length>100000){
-        errors.push(file.name+": document exceeds the 100,000 character limit.");
-        continue;
-      }
-
-      await apiRequest("/api/knowledge",{
-        method:"POST",
-        body:JSON.stringify({
-          businessId:activeBusinessId,
-          filename:file.name,
-          fileType:fileType,
-          content:content
-        })
-      });
-
-      uploaded++;
-    }catch(error){
-      errors.push(file.name+": "+error.message);
-    }
+      if(!content.trim()){alert(file.name+" is empty and was not uploaded.");continue;}
+      if(content.length>100000){alert(file.name+" exceeds the 100,000 character limit.");continue;}
+      await apiRequest("/api/knowledge",{method:"POST",body:JSON.stringify({businessId:activeBusinessId,filename:file.name,fileType:extension,content})});
+    }catch(error){alert("Could not upload "+file.name+": "+error.message);}
   }
-
-  try{
-    await loadKnowledgeDocuments();
-  }catch(error){}
-
-  button.disabled=false;
-  button.textContent="Choose files";
-  event.target.value="";
-
-  if(errors.length){
-    alert(
-      (uploaded?uploaded+" document(s) uploaded successfully.\n\n":"")+
-      "Some documents could not be uploaded:\n"+errors.join("\n")
-    );
-  }else if(uploaded){
-    alert(uploaded+" document(s) uploaded successfully to your cloud knowledge base.");
-  }
+  e.target.value="";
+  await loadKnowledgeDocuments();
 });
 
-/* DEMONSTRATION CUSTOMER CHAT */
-
-function getDemoAnswer(question){
-  const q=question.toLowerCase();
-  const orderMatch=q.match(/ks-\d+/i);
-
-  if(orderMatch){
-    const order=orderMatch[0].toUpperCase();
-    const orders={
-      "KS-1001":"Your sample order KS-1001 has been delivered.",
-      "KS-1002":"Your sample order KS-1002 has been shipped. Estimated delivery is within 2–3 business days.",
-      "KS-1003":"Your sample order KS-1003 is being processed.",
-      "KS-1004":"Your sample order KS-1004 has been delivered."
-    };
-    return orders[order]||"I couldn't find that sample order. Please check the order number.";
-  }
-
-  if(q.includes("hello")||q.includes("hi")||q.includes("hey"))
-    return "Hello! 👋 Welcome. I can help with sample products, orders, delivery, returns and refunds. What would you like to know?";
-
-  if(q.includes("deliver")||q.includes("shipping")||q.includes("delivery"))
-    return "Our sample delivery policy allows approximately 2–5 business days. Please provide your order number if you would like to check a specific order.";
-
-  if(q.includes("return"))
-    return "Our sample policy allows eligible unused items to be returned within 7 days of delivery. Please contact our support team to request a return.";
-
-  if(q.includes("refund")||q.includes("money back"))
-    return "Refund requests require a review by the store. I can help explain the process, but I cannot issue a real refund in this demonstration.";
-
-  if(q.includes("cancel"))
-    return "I can explain the cancellation process, but I cannot cancel a real order in this demonstration. Please provide your order number and our store team can review the request.";
-
-  if(q.includes("price")||q.includes("cost")||q.includes("product"))
-    return "Here are some products in our sample store: Classic T-shirt (GH₵120), Running Shoes (GH₵350) and Leather Bag (GH₵280).";
-
-  if(q.includes("human")||q.includes("agent")||q.includes("person")||q.includes("complaint"))
-    return "I understand you'd like help from a human. I've marked this as a request for human assistance in our demonstration. A real version will route this to the business team.";
-
-  return "Thanks for your question! I can help with sample products, order tracking, delivery, returns and refunds. Could you give me a little more detail?";
+async function getAIAnswer(message){
+  if(!activeBusinessId)throw new Error("Your business workspace is unavailable. Please sign in again.");
+  const result=await apiRequest("/api/support/chat",{
+    method:"POST",
+    body:JSON.stringify({businessId:activeBusinessId,message})
+  });
+  if(!result||!result.answer)throw new Error("The AI service returned no answer.");
+  return result;
 }
 
 function addBubble(text,type){
@@ -855,40 +662,63 @@ function addBubble(text,type){
   $("storeMessages").scrollTop=$("storeMessages").scrollHeight;
 }
 
-function sendCustomerMessage(){
+async function sendCustomerMessage(){
   const input=$("customerInput");
+  const button=$("sendCustomer");
   const message=input.value.trim();
-  if(!message)return;
-
+  if(!message||customerMessageSending)return;
+  customerMessageSending=true;
+  button.disabled=true;
+  input.disabled=true;
   addBubble(message,"user");
   data.messages.push({role:"customer",text:message,time:new Date().toISOString()});
   input.value="";
-
-  const answer=getDemoAnswer(message);
-  setTimeout(()=>{
-    addBubble(answer,"");
-    data.messages.push({role:"assistant",text:answer,time:new Date().toISOString()});
+  const waiting=document.createElement("div");
+  waiting.className="store-bubble";
+  waiting.id="aiWaiting";
+  waiting.textContent="AI assistant is thinking...";
+  $("storeMessages").appendChild(waiting);
+  $("storeMessages").scrollTop=$("storeMessages").scrollHeight;
+  try{
+    const result=await getAIAnswer(message);
+    $("aiWaiting")?.remove();
+    addBubble(result.answer,"");
+    data.messages.push({role:"assistant",text:result.answer,time:new Date().toISOString()});
     save();
-    $("statConversations").textContent=24+Math.ceil(data.messages.length/2);
-  },350);
-
-  save();
+    $("statConversations").textContent=String(24+Math.ceil(data.messages.length/2));
+  }catch(error){
+    $("aiWaiting")?.remove();
+    addBubble("I’m sorry, I couldn’t answer that right now. "+error.message,"");
+  }finally{
+    customerMessageSending=false;
+    button.disabled=false;
+    input.disabled=false;
+    input.focus();
+  }
 }
 
 $("sendCustomer").addEventListener("click",sendCustomerMessage);
-$("customerInput").addEventListener("keydown",event=>{
-  if(event.key==="Enter")sendCustomerMessage();
+$("customerInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    e.preventDefault();
+    sendCustomerMessage();
+  }
+});
+$("closeChat").addEventListener("click",()=>{
+  $("storeChat").classList.add("hidden");
+  $("reopenChat").classList.remove("hidden");
+});
+$("reopenChat").addEventListener("click",()=>{
+  $("reopenChat").classList.add("hidden");
+  $("storeChat").classList.remove("hidden");
+  $("customerInput").focus();
 });
 
 $("clearData").addEventListener("click",()=>{
-  if(!confirm("Clear the locally stored demonstration chat messages? Your cloud knowledge documents will not be deleted."))return;
-
-  data.messages=[];
+  if(!confirm("Clear the locally saved preview chat messages? Cloud Knowledge Base documents will not be deleted."))return;
+  data=JSON.parse(JSON.stringify(defaultData));
   save();
-
-  $("storeMessages").innerHTML=
-    '<div class="store-bubble">Hello! 👋 Welcome. I am your demo support assistant. How can I help?</div>';
-
+  $("storeMessages").innerHTML='<div class="store-bubble">Hello! Welcome. I am your AI customer support assistant. How can I help?</div>';
   $("statConversations").textContent="24";
 });
 
