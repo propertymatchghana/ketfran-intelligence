@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KETFRAN INTELLIGENCE | Customer Operations</title>
+<title>KETFRAN INTELLIGENCE | AI Customer Operations</title>
 <style>
 :root {
   --bg:#080e1c;
@@ -101,7 +101,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 .bubble.ai{background:#1b3b68;margin-left:auto}
 .chat-compose{display:flex;gap:9px;padding:14px;border-top:1px solid var(--border)}
 .chat-compose input{flex:1;min-width:0;background:#0b1423;border:1px solid var(--border);color:white;border-radius:8px;padding:11px;font-size:12px}
-.demo-banner{padding:11px 14px;background:#182b48;color:#a9caff;border:1px solid #29466e;border-radius:9px;font-size:11px;margin-bottom:17px}
+.demo-banner{padding:11px 14px;background:#182b48;color:#b8c9e2;border:1px solid #29466e;border-radius:9px;font-size:11px;margin-bottom:17px}\n.demo-banner strong{color:#edf3ff}\n.workspace-kicker{font-size:10px;letter-spacing:1.4px;color:#7f91ad;text-transform:uppercase}\n.sample-label{font-size:10px;letter-spacing:1px;color:#9eb1cc;text-transform:uppercase}
 .customer-page{max-width:850px;margin:35px auto;padding:20px}
 .customer-store{background:#fff;color:#17243a;border-radius:15px;overflow:hidden}
 .store-header{padding:22px 27px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7eaf0}
@@ -208,7 +208,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       </form>
       <div class="auth-switch">Already have an account? <button type="button" id="showLogin">Sign in</button></div>
     </div>
-    <p class="auth-note">Your account is connected to the Ketfran cloud service. This prototype does not yet include email verification or password recovery.</p>
+    <p class="auth-note">Your account is connected to the Ketfran cloud service. Email verification and password recovery are not available yet.</p>
   </div>
 </div>
 
@@ -219,8 +219,8 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       <small>INTELLIGENCE</small>
     </div>
     <div class="store-label">
-      <small>DEMO BUSINESS</small>
-      <strong id="storeName">KETFRAN SHOP</strong>
+      <small>BUSINESS WORKSPACE</small>
+      <strong id="storeName">Your business</strong>
     </div>
     <div class="nav-label">WORKSPACE</div>
     <nav class="nav">
@@ -230,18 +230,18 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       <button data-page="orders"><span class="nav-icon">▣</span><span class="nav-text">Orders</span></button>
       <button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></button>
     </nav>
-    <div class="nav-label">DEMO</div>
+    <div class="nav-label">PREVIEW</div>
     <nav class="nav">
-      <button id="openStore"><span class="nav-icon">↗</span><span class="nav-text">Customer Store</span></button>
+      <button id="openStore"><span class="nav-icon">↗</span><span class="nav-text">Customer Preview</span></button>
     </nav>
-    <div class="sidebar-bottom">KETFRAN INTELLIGENCE<br>Customer Operations Platform<br><br>Prototype 0.1.0</div>
+    <div class="sidebar-bottom">KETFRAN INTELLIGENCE<br>AI-powered Customer Operations</div>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <div class="top-title" id="topTitle">Business Overview</div>
       <div class="top-right">
-        <span class="status">● Connected</span>
+        <span class="status">● Checking connection</span>
         <div class="account-area"><span class="account-name" id="accountName">Workspace</span><button class="logout-btn" id="logoutButton" type="button">Log out</button></div>
       </div>
     </header>
@@ -249,32 +249,32 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     <div class="content">
       <section class="section active" id="overview">
         <div class="page-heading">
-          <div><h1>Good day, Store Owner</h1><p class="subtitle">Here's what's happening with your customer operations.</p></div>
-          <button class="btn primary" id="previewStore">↗ Preview customer store</button>
+          <div><h1 id="welcomeHeading">Welcome to your workspace</h1><p class="subtitle">Your customer operations at a glance.</p></div>
+          <button class="btn primary" id="previewStore">↗ Preview customer experience</button>
         </div>
-        <div class="demo-banner">Workspace preview. The figures and sample customer records below are illustrative and are not live analytics.</div>
+        <div class="demo-banner"><strong>Workspace preview.</strong> The figures and customer records shown here are sample data, not live business analytics.</div>
         <div class="stats">
-          <div class="card"><div class="stat-label">Total conversations</div><div class="stat-value" id="statConversations">24</div><div class="stat-note">Demo activity</div></div>
-          <div class="card"><div class="stat-label">AI resolutions</div><div class="stat-value">18</div><div class="stat-note">75% sample resolution rate</div></div>
-          <div class="card"><div class="stat-label">Human escalations</div><div class="stat-value">6</div><div class="stat-note">Sample records</div></div>
-          <div class="card"><div class="stat-label">Knowledge documents</div><div class="stat-value" id="statFiles">3</div><div class="stat-note">Stored in your cloud workspace</div></div>
+          <div class="card"><div class="stat-label">Total conversations</div><div class="stat-value" id="statConversations">24</div><div class="stat-note">Sample conversations</div></div>
+          <div class="card"><div class="stat-label">AI resolutions</div><div class="stat-value">18</div><div class="stat-note">Illustrative rate only</div></div>
+          <div class="card"><div class="stat-label">Human escalations</div><div class="stat-value">6</div><div class="stat-note">Illustrative records</div></div>
+          <div class="card"><div class="stat-label">Knowledge documents</div><div class="stat-value" id="statFiles">0</div><div class="stat-note">Stored in your cloud workspace</div></div>
         </div>
         <div class="grid-main">
           <div class="card">
-            <div class="card-heading"><h3>Recent conversations</h3><span>DEMO DATA</span></div>
+            <div class="card-heading"><h3>Recent conversations</h3><span class="sample-label">Sample activity</span></div>
             <div class="activity"><div class="activity-icon">📦</div><div class="activity-text">Order delivery enquiry<small>Customer: Ama Mensah · 8 minutes ago</small></div><span class="tag">Resolved</span></div>
             <div class="activity"><div class="activity-icon">↩</div><div class="activity-text">Return policy question<small>Customer: John Doe · 25 minutes ago</small></div><span class="tag blue">AI answered</span></div>
             <div class="activity"><div class="activity-icon">💬</div><div class="activity-text">Product availability<small>Customer: Sarah K. · 1 hour ago</small></div><span class="tag orange">Escalated</span></div>
             <div class="activity"><div class="activity-icon">💳</div><div class="activity-text">Payment confirmation<small>Customer: Michael A. · 2 hours ago</small></div><span class="tag">Resolved</span></div>
           </div>
           <div class="card">
-            <div class="card-heading"><h3>AI assistant status</h3><span class="tag">DEMO ACTIVE</span></div>
-            <p class="subtitle">KETFRAN SHOP Assistant</p>
-            <div class="feature-row"><span>Knowledge coverage</span><span>Demo setup</span></div>
+            <div class="card-heading"><h3>AI assistant status</h3><span class="tag blue">PREVIEW</span></div>
+            <p class="subtitle" id="overviewAssistantName">Your AI support assistant</p>
+            <div class="feature-row"><span>Knowledge base</span><span id="knowledgeCoverage">Checking documents</span></div>
             <div class="progress"><span style="width:65%"></span></div>
             <div class="feature-row"><span>Website chat</span><span class="tag">Preview ready</span></div>
             <div class="feature-row"><span>WhatsApp</span><span class="tag orange">Not connected</span></div>
-            <div class="feature-row"><span>Order integration</span><span class="tag orange">Demo data</span></div>
+            <div class="feature-row"><span>Order integration</span><span class="tag orange">Not connected</span></div>
             <button class="btn" style="width:100%;margin-top:15px" data-goto="knowledge">Manage knowledge base</button>
           </div>
         </div>
@@ -282,7 +282,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 
       <section class="section" id="conversations">
         <div class="page-heading"><div><h1>Conversations</h1><p class="subtitle">Review customer conversations and AI responses.</p></div></div>
-        <div class="demo-banner">Sample conversations are shown here. Try the customer store preview to start a new demo conversation.</div>
+        <div class="demo-banner"><strong>Sample conversations.</strong> These examples are illustrative. Use Customer Preview to test your AI assistant with your business knowledge.</div>
         <div class="card chat-layout">
           <div class="chat-list">
             <div class="chat-person selected"><strong>Ama Mensah</strong><small>Where is my order? · Resolved</small></div>
@@ -290,7 +290,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
             <div class="chat-person"><strong>Sarah K.</strong><small>Product availability · Escalated</small></div>
           </div>
           <div class="chat-window">
-            <div class="chat-header"><strong>Sample conversation — Ama Mensah</strong></div>
+            <div class="chat-header"><strong>Example conversation — Ama Mensah</strong></div>
             <div class="chat-messages">
               <div class="bubble customer">Hello, where is my order?</div>
               <div class="bubble ai">Hello Ama! I'd be happy to help. Please provide your order number so I can check its status.</div>
@@ -303,7 +303,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 
       <section class="section" id="knowledge">
         <div class="page-heading"><div><h1>Knowledge Base</h1><p class="subtitle">Give your assistant approved information about your business.</p></div></div>
-        <div class="demo-banner">Upload approved business information here. Documents are stored in your secure cloud workspace and used by the AI support assistant.</div>
+        <div class="demo-banner">Add approved business information. Your uploaded documents are stored in your cloud workspace and can be used by the AI support assistant.</div>
         <div class="card">
           <div class="upload-area">
             <div style="font-size:30px">☁</div>
@@ -311,22 +311,20 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
             <p>Add FAQs, product information, delivery policies and other business knowledge.</p>
             <input type="file" id="fileInput" accept=".txt,.md,.csv,.json" multiple hidden>
             <button class="btn primary" id="uploadButton">Choose files</button>
-            <p>Prototype supports TXT, MD, CSV and JSON files.</p>
+            <p>Supported formats: TXT, MD, CSV and JSON.</p>
           </div>
           <div class="knowledge-list">
-            <div class="card-heading"><h3>Business documents</h3><span id="fileCount">3 documents</span></div>
+            <div class="card-heading"><h3>Business documents</h3><span id="fileCount">0 documents</span></div>
             <div id="fileList">
-              <div class="file-row"><span>📄 Store FAQs.txt</span><span class="tag">Sample</span></div>
-              <div class="file-row"><span>📄 Delivery Policy.txt</span><span class="tag">Sample</span></div>
-              <div class="file-row"><span>📄 Returns Policy.txt</span><span class="tag">Sample</span></div>
+              <div class="empty">Loading your cloud documents...</div>
             </div>
           </div>
         </div>
       </section>
 
       <section class="section" id="orders">
-        <div class="page-heading"><div><h1>Orders</h1><p class="subtitle">Example orders for testing customer support workflows.</p></div></div>
-        <div class="demo-banner">These are fictional sample orders. No real payments, deliveries or cancellations can be performed yet.</div>
+        <div class="page-heading"><div><h1>Orders</h1><p class="subtitle">Review order information connected to your business.</p></div></div>
+        <div class="demo-banner"><strong>Sample order records.</strong> These examples are fictional. Live order lookup and order actions are not connected yet.</div>
         <div class="card table-wrap">
           <table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEM</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
           <tbody>
@@ -339,13 +337,13 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       </section>
 
       <section class="section" id="settings">
-        <div class="page-heading"><div><h1>Settings</h1><p class="subtitle">Configure the KETFRAN SHOP demonstration assistant.</p></div></div>
+        <div class="page-heading"><div><h1>Settings</h1><p class="subtitle">Manage your customer support workspace.</p></div></div>
         <div class="card">
-          <div class="setting-row"><div><strong>AI assistant name</strong><p>KETFRAN SHOP Assistant</p></div><span class="tag">Demo</span></div>
+          <div class="setting-row"><div><strong>AI assistant name</strong><p id="settingsAssistantName">Your business support assistant</p></div><span class="tag blue">Workspace</span></div>
           <div class="setting-row"><div><strong>Website chat</strong><p>Customer chat preview is available.</p></div><span class="tag">Available</span></div>
           <div class="setting-row"><div><strong>WhatsApp integration</strong><p>Official WhatsApp connection has not been configured.</p></div><span class="tag orange">Not connected</span></div>
-          <div class="setting-row"><div><strong>Automatic customer actions</strong><p>Real order changes and refunds are disabled in this prototype.</p></div><span class="tag orange">Disabled</span></div>
-          <div class="setting-row"><div><strong>Demo data</strong><p>Clear the locally stored demo documents and chat messages.</p></div><button class="btn" id="clearData">Reset demo data</button></div>
+          <div class="setting-row"><div><strong>Automatic customer actions</strong><p>Order changes, cancellations and refunds are not connected.</p></div><span class="tag orange">Not connected</span></div>
+          <div class="setting-row"><div><strong>Preview chat history</strong><p>Clear locally saved messages from this workspace preview. Cloud knowledge documents will remain untouched.</p></div><button class="btn" id="clearData">Clear preview history</button></div>
         </div>
       </section>
     </div>
@@ -362,7 +360,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       <div class="store-header"><strong id="previewBusinessName">Your business</strong><span>Customer support preview</span></div>
       <div class="store-body">
         <h2>Discover our collection.</h2>
-        <p>Welcome to KETFRAN SHOP. Browse our sample products and chat with our AI support assistant if you need help.</p>
+        <p id="previewStoreDescription">Browse the preview and chat with the AI support assistant if you need help.</p>
         <div class="products">
           <div class="product"><div class="product-art">👕</div><strong>Classic T-shirt</strong><small>GH₵ 120</small></div>
           <div class="product"><div class="product-art">👟</div><strong>Running Shoes</strong><small>GH₵ 350</small></div>
@@ -372,7 +370,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     </div>
   </div>
   <div class="store-chat" id="storeChat">
-    <div class="store-chat-head"><div><strong id="previewAssistantName">AI Customer Support</strong><small>● Workspace preview</small></div><button class="close-chat" id="closeChat">×</button></div>
+    <div class="store-chat-head"><div><strong id="previewAssistantName">AI Customer Support</strong><small>● AI support preview</small></div><button class="close-chat" id="closeChat">×</button></div>
     <div class="store-chat-body" id="storeMessages">
       <div class="store-bubble">Hello! Welcome. I am your AI customer support assistant. How can I help you today?</div>
     </div>
@@ -572,6 +570,10 @@ function enterWorkspace(user, businesses) {
   $("accountName").title = displayName;
 
   $("storeName").textContent = business.name || "Your business";
+  $("welcomeHeading").textContent = "Welcome back, " + ((actualUser.name || actualUser.email || "there").split(/[\s@]/)[0]) + ".";
+  $("overviewAssistantName").textContent = (business.name || "Your business") + " Support";
+  $("settingsAssistantName").textContent = (business.name || "Your business") + " Support";
+  $("previewStoreDescription").textContent = "Welcome to " + (business.name || "your business") + ". Chat with our AI support assistant if you need help."; 
   $("previewBusinessName").textContent =
     business.name || "Your business";
 
@@ -792,11 +794,11 @@ $("logoutButton").addEventListener("click", async () => {
 // NAVIGATION
 
 const pageTitles = {
-  overview: "Business Overview",
-  conversations: "Customer Conversations",
-  knowledge: "Business Knowledge Base",
-  orders: "Order Management",
-  settings: "Business Settings"
+  overview: "Overview",
+  conversations: "Conversations",
+  knowledge: "Knowledge Base",
+  orders: "Orders",
+  settings: "Settings"
 };
 
 function showPage(page) {
@@ -904,6 +906,7 @@ function renderFiles() {
     (cloudDocuments.length === 1 ? " document" : " documents");
 
   $("statFiles").textContent = cloudDocuments.length;
+  $("knowledgeCoverage").textContent = cloudDocuments.length + (cloudDocuments.length === 1 ? " document available" : " documents available");
 
   list.querySelectorAll("[data-remove]").forEach(button => {
     button.addEventListener("click", async () => {
