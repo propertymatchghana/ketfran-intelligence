@@ -148,10 +148,66 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
  .store-chat{width:calc(100% - 24px);right:12px;bottom:12px}
  .page-heading{flex-direction:column}
 }
+
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#14294a 0,transparent 32%),var(--bg)}
+.auth-card{width:min(100%,440px);background:#101a2c;border:1px solid #293b58;border-radius:16px;padding:30px;box-shadow:0 24px 70px #0005}
+.auth-brand{font-size:21px;font-weight:800;letter-spacing:2px;color:#fff}
+.auth-brand span{color:var(--blue)}
+.auth-kicker{font-size:10px;letter-spacing:2px;color:#8d9bb3;margin-top:6px}
+.auth-card h1{font-size:23px;margin:28px 0 8px}
+.auth-copy{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 22px}
+.auth-field{margin:14px 0}
+.auth-field label{display:block;font-size:12px;color:#b9c6d9;margin-bottom:7px}
+.auth-field input{width:100%;padding:12px 13px;border:1px solid #30415d;border-radius:8px;background:#0b1423;color:#fff;outline:none}
+.auth-field input:focus{border-color:var(--blue)}
+.auth-submit{width:100%;padding:12px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:650;margin-top:10px}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+.auth-switch{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+.auth-switch button{border:0;background:transparent;color:#83b4ff;font-weight:650}
+.auth-error{display:none;padding:10px 12px;border-radius:8px;background:#3a2028;color:#ffb7c1;font-size:12px;line-height:1.5;margin:12px 0}
+.auth-note{font-size:11px;color:#7f8da5;line-height:1.5;margin-top:18px}
+.account-area{display:flex;align-items:center;gap:10px}
+.account-name{font-size:11px;color:#b8c5d9;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-btn{border:1px solid var(--border);background:transparent;color:#c5d0e0;border-radius:7px;padding:8px 11px;font-size:11px}
+@media(max-width:520px){.auth-card{padding:23px}.account-name{display:none}.top-right{gap:7px}.status{display:none}}
+
 </style>
 </head>
 <body>
-<div class="app" id="dashboard">
+
+<div id="authView" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">KETFRAN<span>.</span></div>
+    <div class="auth-kicker">INTELLIGENCE · CUSTOMER OPERATIONS</div>
+    <div id="loginPanel">
+      <h1>Welcome back</h1>
+      <p class="auth-copy">Sign in to access your Ketfran workspace.</p>
+      <div class="auth-error" id="loginError" role="alert"></div>
+      <form id="loginForm">
+        <div class="auth-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+        <div class="auth-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+        <button class="auth-submit" id="loginSubmit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-switch">New to Ketfran? <button type="button" id="showRegister">Create an account</button></div>
+    </div>
+    <div id="registerPanel" class="hidden">
+      <h1>Create your workspace</h1>
+      <p class="auth-copy">Set up your Ketfran account and business workspace.</p>
+      <div class="auth-error" id="registerError" role="alert"></div>
+      <form id="registerForm">
+        <div class="auth-field"><label for="registerName">Your name</label><input id="registerName" autocomplete="name" required></div>
+        <div class="auth-field"><label for="businessName">Business name</label><input id="businessName" autocomplete="organization" required></div>
+        <div class="auth-field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" autocomplete="email" required></div>
+        <div class="auth-field"><label for="registerPassword">Password</label><input id="registerPassword" type="password" minlength="10" autocomplete="new-password" required><small style="display:block;color:var(--muted);margin-top:6px">Use at least 10 characters.</small></div>
+        <button class="auth-submit" id="registerSubmit" type="submit">Create account</button>
+      </form>
+      <div class="auth-switch">Already have an account? <button type="button" id="showLogin">Sign in</button></div>
+    </div>
+    <p class="auth-note">Your account is connected to the Ketfran cloud service. This prototype does not yet include email verification or password recovery.</p>
+  </div>
+</div>
+
+<div class="app hidden" id="dashboard">
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-name">KETFRAN<span>.</span></div>
@@ -159,7 +215,7 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     </div>
     <div class="store-label">
       <small>DEMO BUSINESS</small>
-      <strong>KETFRAN SHOP</strong>
+      <strong id="storeName">KETFRAN SHOP</strong>
     </div>
     <div class="nav-label">WORKSPACE</div>
     <nav class="nav">
@@ -180,8 +236,8 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     <header class="topbar">
       <div class="top-title" id="topTitle">Business Overview</div>
       <div class="top-right">
-        <span class="status">● Demo environment</span>
-        <div class="avatar">KS</div>
+        <span class="status">● Connected</span>
+        <div class="account-area"><span class="account-name" id="accountName">Workspace</span><button class="logout-btn" id="logoutButton" type="button">Log out</button></div>
       </div>
     </header>
 
@@ -325,6 +381,123 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 <script>
 const $ = id => document.getElementById(id);
 const storageKey = "ketfran_demo_v1";
+
+const API_BASE = "https://ketfran-intelligence-api.crushroad145.workers.dev";
+const tokenKey = "ketfran_session_token";
+let signedInUser = null;
+
+function showAuthPanel(panel){
+  $("loginPanel").classList.toggle("hidden",panel!=="login");
+  $("registerPanel").classList.toggle("hidden",panel!=="register");
+  $("loginError").style.display="none";
+  $("registerError").style.display="none";
+}
+function showAuthError(id,message){
+  const box=$(id);
+  box.textContent=message;
+  box.style.display="block";
+}
+async function apiRequest(path,options={}){
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  const token=localStorage.getItem(tokenKey);
+  if(token) headers.Authorization="Bearer "+token;
+  let response;
+  try{
+    response=await fetch(API_BASE+path,{...options,headers});
+  }catch(error){
+    throw new Error("Could not reach Ketfran's server. Check your internet connection and try again.");
+  }
+  let result={};
+  try{result=await response.json();}catch(error){}
+  if(!response.ok){
+    throw new Error(result.error||result.message||"The request could not be completed. Please try again.");
+  }
+  return result;
+}
+function getSessionToken(result){
+  return result.token||result.sessionToken||result.session_token||result.session?.token||result.data?.token||null;
+}
+function enterWorkspace(user,businesses){
+  signedInUser={...(user||{}),businesses:businesses||(user&&user.businesses)||[]};
+  $("authView").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("customerView").classList.add("hidden");
+  const displayName=signedInUser.name||signedInUser.email||"Workspace user";
+  $("accountName").textContent=displayName;
+  $("accountName").title=displayName;
+  const business=(signedInUser.businesses||[])[0];
+  if(business&&business.name) $("storeName").textContent=business.name;
+}
+function showSignedOut(){
+  signedInUser=null;
+  $("dashboard").classList.add("hidden");
+  $("customerView").classList.add("hidden");
+  $("authView").classList.remove("hidden");
+  showAuthPanel("login");
+}
+async function restoreSession(){
+  const token=localStorage.getItem(tokenKey);
+  if(!token){showSignedOut();return;}
+  try{
+    const result=await apiRequest("/api/auth/me",{method:"GET"});
+    enterWorkspace(result.user||result,result.businesses||result.memberships||[]);
+  }catch(error){
+    localStorage.removeItem(tokenKey);
+    showSignedOut();
+  }
+}
+$("showRegister").addEventListener("click",()=>showAuthPanel("register"));
+$("showLogin").addEventListener("click",()=>showAuthPanel("login"));
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("loginSubmit");
+  button.disabled=true;button.textContent="Signing in...";
+  $("loginError").style.display="none";
+  try{
+    const result=await apiRequest("/api/auth/login",{method:"POST",body:JSON.stringify({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    })});
+    const token=getSessionToken(result);
+    if(!token) throw new Error("The server did not return a session token. Please check the Worker login response.");
+    localStorage.setItem(tokenKey,token);
+    enterWorkspace(result.user||result,result.businesses||result.memberships||[]);
+  }catch(error){showAuthError("loginError",error.message);}
+  finally{button.disabled=false;button.textContent="Sign in";}
+});
+
+$("registerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("registerSubmit");
+  button.disabled=true;button.textContent="Creating account...";
+  $("registerError").style.display="none";
+  try{
+    const result=await apiRequest("/api/auth/register",{method:"POST",body:JSON.stringify({
+      name:$("registerName").value.trim(),
+      businessName:$("businessName").value.trim(),
+      email:$("registerEmail").value.trim(),
+      password:$("registerPassword").value
+    })});
+    const token=getSessionToken(result);
+    if(!token) throw new Error("Your account request was received, but the server did not return a session token. Please sign in.");
+    localStorage.setItem(tokenKey,token);
+    enterWorkspace(result.user||result,result.businesses||result.memberships||[]);
+  }catch(error){showAuthError("registerError",error.message);}
+  finally{button.disabled=false;button.textContent="Create account";}
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+  const token=localStorage.getItem(tokenKey);
+  try{
+    if(token) await apiRequest("/api/auth/logout",{method:"POST"});
+  }catch(error){
+    // Clear the local session even if the server cannot be reached.
+  }
+  localStorage.removeItem(tokenKey);
+  showSignedOut();
+});
+
 
 const defaultData = {
   files: [
@@ -491,6 +664,7 @@ $("clearData").addEventListener("click",()=>{
 });
 
 renderFiles();
+restoreSession();
 </script>
 </body>
 </html>
