@@ -176,6 +176,26 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
 .logout-btn{border:1px solid var(--border);background:transparent;color:#c5d0e0;border-radius:7px;padding:8px 11px;font-size:11px}
 @media(max-width:520px){.auth-card{padding:23px}.account-name{display:none}.top-right{gap:7px}.status{display:none}}
 
+
+.ticket-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ticket-toolbar select,.ticket-form input,.ticket-form textarea{background:#0b1423;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;font-size:12px}
+.ticket-list{display:grid;gap:12px}
+.ticket-item{border:1px solid var(--border);border-radius:10px;padding:15px;background:#0d1728}
+.ticket-item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ticket-item h3{font-size:13px;margin:0 0 6px}
+.ticket-meta{font-size:11px;color:var(--muted);line-height:1.6}
+.ticket-message{font-size:12px;line-height:1.6;color:#d7e1f1;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ticket-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ticket-actions select{background:#0b1423;border:1px solid var(--border);color:var(--text);border-radius:7px;padding:8px;font-size:11px}
+.ticket-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ticket-form input,.ticket-form textarea{width:100%}
+.ticket-form textarea{grid-column:1/-1;min-height:85px;resize:vertical}
+.ticket-form .full{grid-column:1/-1}
+.ticket-status{font-size:10px;padding:5px 8px;border-radius:20px;background:#3b2b17;color:#ffca76;white-space:nowrap}
+.ticket-status.in_progress{background:#1a3153;color:#80b4ff}
+.ticket-status.resolved{background:#183a32;color:var(--green)}
+@media(max-width:600px){.ticket-form{grid-template-columns:1fr}.ticket-form textarea,.ticket-form .full{grid-column:auto}.ticket-item-top{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -281,23 +301,35 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
       </section>
 
       <section class="section" id="conversations">
-        <div class="page-heading"><div><h1>Conversations</h1><p class="subtitle">Review customer conversations and AI responses.</p></div></div>
-        <div class="demo-banner"><strong>Sample conversations.</strong> These examples are illustrative. Use Customer Preview to test your AI assistant with your business knowledge.</div>
-        <div class="card chat-layout">
-          <div class="chat-list">
-            <div class="chat-person selected"><strong>Ama Mensah</strong><small>Where is my order? · Resolved</small></div>
-            <div class="chat-person"><strong>John Doe</strong><small>What is your return policy? · AI answered</small></div>
-            <div class="chat-person"><strong>Sarah K.</strong><small>Product availability · Escalated</small></div>
+        <div class="page-heading">
+          <div><h1>Human Support</h1><p class="subtitle">Review customer requests and manage cases that need a human response.</p></div>
+          <button class="btn" id="refreshTickets" type="button">Refresh tickets</button>
+        </div>
+        <div class="demo-banner"><strong>Live support tickets.</strong> Tickets below are loaded from your Ketfran cloud workspace. AI conversation transcripts are not yet stored in this inbox.</div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-heading"><h3>Create a support ticket</h3><span>Manual handoff</span></div>
+          <form id="ticketForm" class="ticket-form">
+            <input id="ticketCustomerName" placeholder="Customer name (optional)" maxlength="120">
+            <input id="ticketCustomerEmail" type="email" placeholder="Customer email (optional)" maxlength="254">
+            <input id="ticketSubject" class="full" placeholder="Subject" maxlength="180" required>
+            <textarea id="ticketMessage" placeholder="Describe the customer's issue..." maxlength="5000" required></textarea>
+            <input id="ticketCategory" placeholder="Category (e.g. complaint, order, billing)" maxlength="60">
+            <button class="btn primary" id="createTicketButton" type="submit">Create support ticket</button>
+          </form>
+          <p class="subtitle" id="ticketFormMessage" style="margin-top:10px"></p>
+        </div>
+        <div class="card">
+          <div class="card-heading"><h3>Support ticket inbox</h3><span id="ticketCount">Loading...</span></div>
+          <div class="ticket-toolbar">
+            <label class="subtitle" for="ticketStatusFilter">Filter:</label>
+            <select id="ticketStatusFilter">
+              <option value="all">All tickets</option>
+              <option value="pending">Pending</option>
+              <option value="in_progress">In progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
           </div>
-          <div class="chat-window">
-            <div class="chat-header"><strong>Example conversation — Ama Mensah</strong></div>
-            <div class="chat-messages">
-              <div class="bubble customer">Hello, where is my order?</div>
-              <div class="bubble ai">Hello Ama! I'd be happy to help. Please provide your order number so I can check its status.</div>
-              <div class="bubble customer">Order KS-1002</div>
-              <div class="bubble ai">Your sample order KS-1002 is marked as shipped. Estimated delivery is within 2–3 business days.</div>
-            </div>
-          </div>
+          <div id="ticketList"><div class="empty">Loading support tickets...</div></div>
         </div>
       </section>
 
@@ -851,6 +883,130 @@ function backDashboard() {
 $("openStore").addEventListener("click", openStore);
 $("previewStore").addEventListener("click", openStore);
 $("backDashboard").addEventListener("click", backDashboard);
+
+// HUMAN HANDOFF / SUPPORT TICKETS
+
+let supportTickets = [];
+
+function ticketValue(ticket, ...keys) {
+  for (const key of keys) {
+    if (ticket && ticket[key] !== undefined && ticket[key] !== null) return ticket[key];
+  }
+  return "";
+}
+
+function ticketStatusLabel(status) {
+  return ({pending:"Pending",in_progress:"In progress",resolved:"Resolved"})[status] || "Pending";
+}
+
+function renderSupportTickets() {
+  const list = $("ticketList");
+  if (!list) return;
+  const filter = $("ticketStatusFilter")?.value || "all";
+  const visible = filter === "all" ? supportTickets : supportTickets.filter(t => ticketValue(t,"status") === filter);
+  $("ticketCount").textContent = supportTickets.length + (supportTickets.length === 1 ? " ticket" : " tickets");
+  if (!visible.length) {
+    list.innerHTML = '<div class="empty">' + (supportTickets.length ? 'No tickets match this filter.' : 'No support tickets yet. Create a ticket above when a customer needs human assistance.') + '</div>';
+    return;
+  }
+  list.innerHTML = '<div class="ticket-list">' + visible.map(ticket => {
+    const id = String(ticketValue(ticket,"id") || "");
+    const status = String(ticketValue(ticket,"status") || "pending");
+    const name = ticketValue(ticket,"customer_name","customerName") || "Customer";
+    const email = ticketValue(ticket,"customer_email","customerEmail");
+    const subject = ticketValue(ticket,"subject") || "Support request";
+    const message = ticketValue(ticket,"message") || "";
+    const category = ticketValue(ticket,"category") || "general";
+    const created = ticketValue(ticket,"created_at","createdAt");
+    const createdText = created ? new Date(created).toLocaleString() : "Date unavailable";
+    return `<article class="ticket-item">
+      <div class="ticket-item-top">
+        <div><h3>${escapeHTML(subject)}</h3><div class="ticket-meta">${escapeHTML(name)}${email ? ' · ' + escapeHTML(email) : ''}<br>${escapeHTML(category)} · ${escapeHTML(createdText)}</div></div>
+        <span class="ticket-status ${escapeHTML(status)}">${ticketStatusLabel(status)}</span>
+      </div>
+      <div class="ticket-message">${escapeHTML(message)}</div>
+      <div class="ticket-actions">
+        <label class="subtitle" for="ticket-status-${escapeHTML(id)}">Update status</label>
+        <select id="ticket-status-${escapeHTML(id)}" data-ticket-status="${escapeHTML(id)}">
+          <option value="pending" ${status==="pending"?"selected":""}>Pending</option>
+          <option value="in_progress" ${status==="in_progress"?"selected":""}>In progress</option>
+          <option value="resolved" ${status==="resolved"?"selected":""}>Resolved</option>
+        </select>
+        <button class="btn" type="button" data-ticket-save="${escapeHTML(id)}">Save status</button>
+      </div>
+    </article>`;
+  }).join("") + '</div>';
+
+  list.querySelectorAll("[data-ticket-save]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.ticketSave;
+      const select = list.querySelector(`[data-ticket-status="${CSS.escape(id)}"]`);
+      if (!select) return;
+      button.disabled = true;
+      button.textContent = "Saving...";
+      try {
+        await apiRequest("/api/support/tickets/" + encodeURIComponent(id), {
+          method: "PATCH",
+          body: JSON.stringify({businessId:activeBusinessId,status:select.value})
+        });
+        await loadSupportTickets();
+      } catch (error) {
+        alert("Could not update ticket: " + error.message);
+        button.disabled = false;
+        button.textContent = "Save status";
+      }
+    });
+  });
+}
+
+async function loadSupportTickets() {
+  if (!activeBusinessId) return;
+  $("ticketList").innerHTML = '<div class="empty">Loading support tickets...</div>';
+  try {
+    const result = await apiRequest("/api/support/tickets?businessId=" + encodeURIComponent(activeBusinessId), {method:"GET"});
+    supportTickets = Array.isArray(result.tickets) ? result.tickets : (Array.isArray(result.data?.tickets) ? result.data.tickets : []);
+    renderSupportTickets();
+  } catch (error) {
+    $("ticketList").innerHTML = '<div class="empty">Could not load support tickets: ' + escapeHTML(error.message) + '</div>';
+    $("ticketCount").textContent = "Unavailable";
+  }
+}
+
+$("ticketForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("createTicketButton");
+  const subject = $("ticketSubject").value.trim();
+  const message = $("ticketMessage").value.trim();
+  if (!subject || !message) return;
+  button.disabled = true;
+  button.textContent = "Creating...";
+  $("ticketFormMessage").textContent = "";
+  try {
+    await apiRequest("/api/support/tickets", {
+      method:"POST",
+      body:JSON.stringify({
+        businessId:activeBusinessId,
+        subject,
+        message,
+        customerName:$("ticketCustomerName").value.trim(),
+        customerEmail:$("ticketCustomerEmail").value.trim(),
+        category:$("ticketCategory").value.trim() || "general",
+        source:"workspace"
+      })
+    });
+    $("ticketForm").reset();
+    $("ticketFormMessage").textContent = "Support ticket created.";
+    await loadSupportTickets();
+  } catch (error) {
+    $("ticketFormMessage").textContent = "Could not create ticket: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create support ticket";
+  }
+});
+
+$("refreshTickets").addEventListener("click", loadSupportTickets);
+$("ticketStatusFilter").addEventListener("change", renderSupportTickets);
 
 // KNOWLEDGE BASE
 
