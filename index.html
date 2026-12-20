@@ -406,6 +406,13 @@ td{padding:15px 13px;border-bottom:1px solid var(--border)}
     <div class="store-chat-body" id="storeMessages">
       <div class="store-bubble">Hello! Welcome. I am your AI customer support assistant. How can I help you today?</div>
     </div>
+    <div style="padding:10px 14px 0;border-top:1px solid #e5e7eb;background:#fff">
+      <details id="customerDetails">
+        <summary style="cursor:pointer;font-size:12px;color:#64748b;padding-bottom:8px">Your contact details (optional)</summary>
+        <input id="customerName" maxlength="100" placeholder="Your name" autocomplete="name" style="width:100%;padding:9px;margin:0 0 7px;border:1px solid #dbe1ea;border-radius:8px">
+        <input id="customerEmail" maxlength="254" type="email" placeholder="Your email address" autocomplete="email" style="width:100%;padding:9px;margin:0 0 8px;border:1px solid #dbe1ea;border-radius:8px">
+      </details>
+    </div>
     <div class="store-chat-input">
       <input id="customerInput" placeholder="Ask us anything..." autocomplete="off">
       <button id="sendCustomer">➤</button>
@@ -524,7 +531,15 @@ function loadAccountPreviewData(userId) {
     data.messages = [];
   }
 
+  previewHandoffComplete = data.messages.some(item =>
+    item.role === "assistant" && /support ticket reference:/i.test(item.text || "")
+  );
   renderPreviewMessages();
+  if (previewHandoffComplete) {
+    $("customerInput").disabled = true;
+    $("sendCustomer").disabled = true;
+    $("customerInput").placeholder = "Your request has been referred to human support.";
+  }
 }
 
 function save() {
@@ -1196,18 +1211,27 @@ $("fileInput").addEventListener("change", async event => {
 
 // AI CUSTOMER SUPPORT
 
+let previewHandoffComplete = false;
+
 async function getAIAnswer(message) {
   if (!activeBusinessId) {
-    throw new Error(
-      "Your business workspace is unavailable. Please sign in again."
-    );
+    throw new Error("Your business workspace is unavailable. Please sign in again.");
   }
+
+  const history = (data.messages || []).slice(-30).map(item => ({
+    role: item.role === "assistant" ? "assistant" : "customer",
+    text: String(item.text || "").slice(0, 3000),
+    time: item.time || null
+  }));
 
   const result = await apiRequest("/api/support/chat", {
     method: "POST",
     body: JSON.stringify({
       businessId: activeBusinessId,
-      message
+      message,
+      customerName: $("customerName").value.trim(),
+      customerEmail: $("customerEmail").value.trim(),
+      history
     })
   });
 
@@ -1220,100 +1244,77 @@ async function getAIAnswer(message) {
 
 function addBubble(text, type) {
   const div = document.createElement("div");
-
   div.className = "store-bubble " + (type || "");
   div.textContent = text;
-
   $("storeMessages").appendChild(div);
-
-  $("storeMessages").scrollTop =
-    $("storeMessages").scrollHeight;
+  $("storeMessages").scrollTop = $("storeMessages").scrollHeight;
 }
 
 async function sendCustomerMessage() {
   const input = $("customerInput");
   const button = $("sendCustomer");
-
   const message = input.value.trim();
-
-  if (!message || customerMessageSending) return;
+  if (!message || customerMessageSending || previewHandoffComplete) return;
 
   if (!activeBusinessId) {
-    addBubble(
-      "Your workspace is not available. Please sign in again.",
-      ""
-    );
+    addBubble("Your workspace is not available. Please sign in again.", "");
     return;
   }
-
   if (message.length > 3000) {
     alert("Messages cannot exceed 3,000 characters.");
     return;
   }
 
-  customerMessageSending = true;
+  const email = $("customerEmail").value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Please enter a valid email address, or leave it blank.");
+    return;
+  }
 
+  customerMessageSending = true;
   button.disabled = true;
   input.disabled = true;
-
   addBubble(message, "user");
-
-  data.messages.push({
-    role: "customer",
-    text: message,
-    time: new Date().toISOString()
-  });
-
+  data.messages.push({ role: "customer", text: message, time: new Date().toISOString() });
   input.value = "";
 
   const waiting = document.createElement("div");
-
   waiting.className = "store-bubble";
   waiting.id = "aiWaiting";
   waiting.textContent = "Ketfran AI is thinking...";
-
   $("storeMessages").appendChild(waiting);
-
-  $("storeMessages").scrollTop =
-    $("storeMessages").scrollHeight;
+  $("storeMessages").scrollTop = $("storeMessages").scrollHeight;
 
   try {
     const result = await getAIAnswer(message);
-
     $("aiWaiting")?.remove();
-
     addBubble(result.answer, "");
+    data.messages.push({ role: "assistant", text: result.answer, time: new Date().toISOString() });
 
-    data.messages.push({
-      role: "assistant",
-      text: result.answer,
-      time: new Date().toISOString()
-    });
-
+    if (result.handoff && result.ticketId) {
+      previewHandoffComplete = true;
+      const reference = "Support ticket reference: " + result.ticketId;
+      addBubble(reference, "");
+      data.messages.push({ role: "assistant", text: reference, time: new Date().toISOString() });
+      input.disabled = true;
+      input.placeholder = "Your request has been referred to human support.";
+      button.disabled = true;
+    }
     save();
-
   } catch (error) {
     $("aiWaiting")?.remove();
-
-    addBubble(
-      "I'm sorry, I couldn't answer that right now. " +
-      error.message,
-      ""
-    );
-
+    addBubble("I'm sorry, I couldn't answer that right now. " + error.message, "");
   } finally {
     customerMessageSending = false;
-
-    button.disabled = false;
-    input.disabled = false;
-    input.focus();
+    if (!previewHandoffComplete) {
+      button.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
   }
 }
 
-$("sendCustomer").addEventListener(
-  "click",
-  sendCustomerMessage
-);
+$("sendCustomer").addEventListener("click", sendCustomerMessage);
 
 $("customerInput").addEventListener("keydown", event => {
   if (event.key === "Enter") {
@@ -1345,7 +1346,10 @@ $("clearData").addEventListener("click", () => {
   }
 
   data = { messages: [] };
-
+  previewHandoffComplete = false;
+  $("customerInput").disabled = false;
+  $("sendCustomer").disabled = false;
+  $("customerInput").placeholder = "Ask us anything...";
   save();
   renderPreviewMessages();
 });
