@@ -948,6 +948,7 @@ function renderSupportTickets() {
           <option value="resolved" ${status==="resolved"?"selected":""}>Resolved</option>
         </select>
         <button class="btn" type="button" data-ticket-save="${escapeHTML(id)}">Save status</button>
+<button class="btn" type="button" data-ticket-delete="${escapeHTML(id)}">Delete</button>
       </div>
     </article>`;
   }).join("") + '</div>';
