@@ -974,7 +974,33 @@ function renderSupportTickets() {
     });
   });
 }
+list.querySelectorAll("[data-ticket-delete]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const id = button.dataset.ticketDelete;
 
+    if (!confirm("Permanently delete this support ticket? This cannot be undone.")) {
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+      await apiRequest("/api/support/tickets/" + encodeURIComponent(id), {
+        method: "DELETE",
+        body: JSON.stringify({
+          businessId: activeBusinessId
+        })
+      });
+
+      await loadSupportTickets();
+    } catch (error) {
+      alert("Could not delete ticket: " + error.message);
+      button.disabled = false;
+      button.textContent = "Delete";
+    }
+  });
+});
 async function loadSupportTickets() {
   if (!activeBusinessId) return;
   $("ticketList").innerHTML = '<div class="empty">Loading support tickets...</div>';
